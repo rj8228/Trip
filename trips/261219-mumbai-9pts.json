@@ -1,0 +1,363 @@
+{
+  "id": "261219-mumbai-9pts",
+  "status": "done",
+  "createdAt": "2026-11-27T01:55:00+05:30",
+  "checkedAt": "2026-11-27T01:55:00+05:30",
+  "priceSource": "estimate",
+  "request": {
+    "from": "Mumbai",
+    "budgetPerPerson": 15000,
+    "depart": "2026-12-19",
+    "return": "2026-12-27",
+    "flexDays": 2,
+    "travellers": 1,
+    "styles": [
+      "relaxing",
+      "adventure",
+      "beach",
+      "mountains",
+      "culture",
+      "nature"
+    ],
+    "modes": [
+      "flight",
+      "train",
+      "bus"
+    ],
+    "stay": "hostel",
+    "destinations": "suggest",
+    "notes": ""
+  },
+  "summary": "Go to Gokarna by overnight train: about ₹14k per person, under your ₹15k budget, with beaches, cliff treks, a temple town and Yana's rock hills. Hampi (about ₹13.3k) is the best culture-and-adventure alternative. North Goa is about ₹2.7k over budget because of Christmas-week prices. Flights and Himalayan destinations don't fit ₹15k over Christmas, so all three options use trains or buses. All prices are estimates and need checking on IRCTC and the booking sites.",
+  "options": [
+    {
+      "destination": "Gokarna, Karnataka",
+      "depart": "2026-12-19",
+      "return": "2026-12-27",
+      "nights": 7,
+      "breakdown": {
+        "travel": 1080,
+        "stay": 7000,
+        "food": 3500,
+        "local": 1500,
+        "activities": 1000
+      },
+      "travel": {
+        "mode": "train",
+        "detail": "12619 Matsyagandha Exp, Mumbai LTT ~15:10 Sat 19 Dec → Gokarna Road ~03:00 Sun 20 Dec; back 12620 Gokarna Road ~18:06 Sat 26 Dec → LTT 06:35 Sun 27 Dec. Sleeper class ~₹510–540 each way (3A ~₹1,430 each way if you want AC). December waitlists are likely, so book now.",
+        "price": 1080,
+        "source": "ConfirmTkt / ixigo / Cleartrip (standard fares)",
+        "url": "https://www.confirmtkt.com/trains/mumbai-to-gokarna-road-train-tickets"
+      },
+      "stay": {
+        "name": "Zostel Gokarna (or HostelExp / Jungle by Sturmfrei)",
+        "detail": "Dorm bed, 7 nights (19–26 Dec). The first night covers check-in when you arrive around 3am",
+        "pricePerNight": 1000,
+        "total": 7000,
+        "source": "Estimate from Booking.com hostel listings and KAYAK December averages",
+        "url": "https://www.booking.com/hostels/city/in/gokarna-in.html"
+      },
+      "why": "Fits your style list best (quiet beaches, cliff treks, a temple town, Yana's rock hills) and stays under budget with cheap overnight trains.",
+      "itinerary": [
+        {
+          "day": 1,
+          "date": "2026-12-19",
+          "plan": "Board the Matsyagandha at LTT in the afternoon. Watch the Konkan coast go by, then sleep."
+        },
+        {
+          "day": 2,
+          "date": "2026-12-20",
+          "plan": "Arrive about 3am, take an auto (about 20 min) to the hostel and sleep in. Easy afternoon on Gokarna Main Beach and sunset from the hostel cliff."
+        },
+        {
+          "day": 3,
+          "date": "2026-12-21",
+          "plan": "Morning visit to Mahabaleshwar Temple and the old town streets. Walk over the headland to Kudle Beach and stay for sunset."
+        },
+        {
+          "day": 4,
+          "date": "2026-12-22",
+          "plan": "Beach trek: Kudle → Om → Half Moon → Paradise Beach (about 2–3 hrs with swim stops). Take a boat back to Om Beach."
+        },
+        {
+          "day": 5,
+          "date": "2026-12-23",
+          "plan": "Half-day trip to Yana's limestone rock towers and the forest trail (about 1 hr each way). Quiet evening."
+        },
+        {
+          "day": 6,
+          "date": "2026-12-24",
+          "plan": "Slow day: yoga or a swim at Om Beach, café hopping. Christmas Eve bonfire at the hostel."
+        },
+        {
+          "day": 7,
+          "date": "2026-12-25",
+          "plan": "Optional trip to Mirjan Fort and a Kumta beach, or a lazy day at Kudle. Pack in the evening."
+        },
+        {
+          "day": 8,
+          "date": "2026-12-26",
+          "plan": "Last sunrise swim, check out by 10, keep your bag at the hostel. Auto to Gokarna Road for the ~18:06 train."
+        },
+        {
+          "day": 9,
+          "date": "2026-12-27",
+          "plan": "Arrive at Mumbai LTT around 06:35."
+        }
+      ],
+      "tips": [
+        "Book train tickets the day you decide. December Konkan trains go to waitlist fast, and Tatkal opens at 11am the day before.",
+        "Ask the hostel ahead about early check-in, since the train gets in around 3am.",
+        "Carry cash. Beach shacks and boats often don't take cards, and ATMs in town run out at Christmas.",
+        "Do the beach trek in the morning and carry 2 litres of water."
+      ],
+      "totalPerPerson": 14080,
+      "fitsBudget": true
+    },
+    {
+      "destination": "Hampi, Karnataka",
+      "depart": "2026-12-19",
+      "return": "2026-12-27",
+      "nights": 6,
+      "breakdown": {
+        "travel": 2070,
+        "stay": 4200,
+        "food": 3000,
+        "local": 2200,
+        "activities": 1800
+      },
+      "travel": {
+        "mode": "train",
+        "detail": "Out: CSMT–Hospet Express, Mumbai 22:15 Sat 19 Dec → Hospet 12:50 Sun 20 Dec, sleeper from ~₹470. Back by bus: VRL Volvo AC sleeper, Hospet 17:30 Sat 26 Dec → Mumbai ~07:30 Sun 27 Dec, from ~₹1,600.",
+        "price": 2070,
+        "source": "ConfirmTkt (train), ixigo Bus (VRL)",
+        "url": "https://www.confirmtkt.com/trains/mumbai-to-hospet-train-tickets"
+      },
+      "stay": {
+        "name": "Hampi Island side or Hampi Bazaar hostel (e.g. Cocogreen Hampi / Hampi Nature Cottage)",
+        "detail": "Dorm bed, 6 nights",
+        "pricePerNight": 700,
+        "total": 4200,
+        "source": "Estimate from Booking.com Hampi hostel listings",
+        "url": "https://www.booking.com/hostels/city/in/hampi.html"
+      },
+      "why": "The best mix of culture and adventure: UNESCO ruins, bouldering, coracle rides and sunsets over boulders. No beach, though.",
+      "itinerary": [
+        {
+          "day": 1,
+          "date": "2026-12-19",
+          "plan": "Overnight train from CSMT at 22:15."
+        },
+        {
+          "day": 2,
+          "date": "2026-12-20",
+          "plan": "Arrive in Hospet at lunchtime and take an auto to Hampi. Check in, then catch sunset from Hemakuta Hill."
+        },
+        {
+          "day": 3,
+          "date": "2026-12-21",
+          "plan": "Virupaksha Temple, then the riverside walk to Vittala Temple and its stone chariot. Coracle ride in the evening."
+        },
+        {
+          "day": 4,
+          "date": "2026-12-22",
+          "plan": "Rent a scooter: Royal Enclosure, Lotus Mahal, Elephant Stables, Queen's Bath."
+        },
+        {
+          "day": 5,
+          "date": "2026-12-23",
+          "plan": "Cross to Hampi Island. Sunrise climb up Anjanadri Hill (575 steps), Sanapur Lake, and an easy bouldering session."
+        },
+        {
+          "day": 6,
+          "date": "2026-12-24",
+          "plan": "Slow café day on the island, with an optional swim at Sanapur or a rest."
+        },
+        {
+          "day": 7,
+          "date": "2026-12-25",
+          "plan": "Matanga Hill at sunrise, then the Hampi archaeological museum at Kamalapur. Relax in the afternoon."
+        },
+        {
+          "day": 8,
+          "date": "2026-12-26",
+          "plan": "Lazy morning, then auto to Hospet for the 17:30 VRL bus."
+        },
+        {
+          "day": 9,
+          "date": "2026-12-27",
+          "plan": "Arrive in Mumbai around 07:30."
+        }
+      ],
+      "tips": [
+        "The ferry to Hampi Island stops around sunset, so plan your crossings.",
+        "Daytime is warm even in December. Do ruins and hikes early.",
+        "The train runs only a few days a week according to some sources. Check IRCTC for 19 Dec, and use the VRL bus both ways (about ₹3,200 total) if it isn't running."
+      ],
+      "totalPerPerson": 13270,
+      "fitsBudget": true
+    },
+    {
+      "destination": "North Goa (Arambol/Mandrem), Goa",
+      "depart": "2026-12-19",
+      "return": "2026-12-27",
+      "nights": 6,
+      "breakdown": {
+        "travel": 850,
+        "stay": 8400,
+        "food": 4500,
+        "local": 3000,
+        "activities": 1000
+      },
+      "travel": {
+        "mode": "train",
+        "detail": "Konkan Kanya Exp, CSMT 23:00 Sat 19 Dec → Thivim ~09:48 Sun 20 Dec, sleeper ~₹434. Back: Konkan Kanya from Thivim ~18:52 Sat 26 Dec → Dadar ~05:12 Sun 27 Dec, sleeper ~₹410. Flights run ₹5,000–9,000+ each way over Christmas, so the train is the budget choice.",
+        "price": 850,
+        "source": "Bajaj Finserv / Goibibo train pages",
+        "url": "https://www.goibibo.com/trains/thivim-to-mankhurd-trains"
+      },
+      "stay": {
+        "name": "Arambol/Mandrem hostel (e.g. Tranquilo Arambol, The Hosteller Mandrem)",
+        "detail": "Dorm bed, 6 nights",
+        "pricePerNight": 1400,
+        "total": 8400,
+        "source": "Estimate: LBB says Goa dorms rise to ₹1,300–1,600 in the last week of December",
+        "url": "https://lbb.in/goa/new-hostels-will-make-goa-holiday-possible-without-breaking-bank"
+      },
+      "why": "The easiest beach holiday, but Christmas-week hostel, scooter and food prices push it about ₹2.7k over budget.",
+      "itinerary": [
+        {
+          "day": 1,
+          "date": "2026-12-19",
+          "plan": "Overnight Konkan Kanya from CSMT."
+        },
+        {
+          "day": 2,
+          "date": "2026-12-20",
+          "plan": "Arrive in Thivim and take a cab to Arambol. Beach afternoon and the sunset drum circle."
+        },
+        {
+          "day": 3,
+          "date": "2026-12-21",
+          "plan": "Sweet Water Lake and the paragliding hill at Arambol, then a quiet Mandrem beach evening."
+        },
+        {
+          "day": 4,
+          "date": "2026-12-22",
+          "plan": "Ride a scooter to Chapora Fort and Vagator, then Ashwem in the evening."
+        },
+        {
+          "day": 5,
+          "date": "2026-12-23",
+          "plan": "Ferry across to Tiracol Fort and Querim Beach."
+        },
+        {
+          "day": 6,
+          "date": "2026-12-24",
+          "plan": "Day trip to Old Goa churches and Fontainhas in Panjim, then Christmas Eve midnight mass."
+        },
+        {
+          "day": 7,
+          "date": "2026-12-25",
+          "plan": "Slow beach day in Mandrem."
+        },
+        {
+          "day": 8,
+          "date": "2026-12-26",
+          "plan": "Check out, then cab to Thivim for the evening train."
+        },
+        {
+          "day": 9,
+          "date": "2026-12-27",
+          "plan": "Arrive in Mumbai early morning."
+        }
+      ],
+      "tips": [
+        "Book hostels now, because Christmas-week dorms sell out.",
+        "Agree the fare before getting into a taxi, or use the GoaMiles app."
+      ],
+      "totalPerPerson": 17750,
+      "fitsBudget": false
+    }
+  ],
+  "cheaperDates": [
+    {
+      "destination": "Gokarna, Karnataka",
+      "depart": "2026-12-17",
+      "return": "2026-12-25",
+      "totalPerPerson": 13480,
+      "savesVsRequested": 600,
+      "note": "Estimate. Train fares stay the same (fixed IRCTC fares), but leaving 2 days earlier moves your hostel nights to 17–24 Dec, mostly before the Christmas-weekend peak (about ₹300/night less on 2 nights). You'd be home for Christmas Day."
+    },
+    {
+      "destination": "Hampi, Karnataka",
+      "depart": "2026-12-17",
+      "return": "2026-12-25",
+      "totalPerPerson": 12870,
+      "savesVsRequested": 400,
+      "note": "Estimate. Fares stay the same, and you avoid the 24–25 Dec peak hostel nights. Check that the Hospet train runs on 17 Dec. Shifting later (21–29 Dec) runs into New Year pricing and saves nothing."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Mumbai to Gokarna Road train tickets – ConfirmTkt",
+      "url": "https://www.confirmtkt.com/trains/mumbai-to-gokarna-road-train-tickets"
+    },
+    {
+      "title": "Mumbai to Gokarna by train – ixigo",
+      "url": "https://ixigo.com/by-train-rail/mumbai-to-gokarna-by-train"
+    },
+    {
+      "title": "Gokarna to Mumbai by train – ixigo",
+      "url": "https://ixigo.com/by-train-rail/gokarna-to-mumbai-by-train"
+    },
+    {
+      "title": "Matsyaganda Express 12620 – Cleartrip",
+      "url": "https://www.cleartrip.com/trains/amp/12620"
+    },
+    {
+      "title": "The 10 best hostels in Gokarna – Booking.com",
+      "url": "https://www.booking.com/hostels/city/in/gokarna-in.html"
+    },
+    {
+      "title": "Gokarna hostels – KAYAK",
+      "url": "https://www.kayak.co.in/Gokarna-Hotels_Hostel.Thostel.64252.hotel.ksp"
+    },
+    {
+      "title": "Zostel Gokarna – Hostelworld",
+      "url": "https://www.hostelworld.com/hostels/p/265858/zostel-gokarna/"
+    },
+    {
+      "title": "Mumbai to Hospet trains – ConfirmTkt",
+      "url": "https://www.confirmtkt.com/trains/mumbai-to-hospet-train-tickets"
+    },
+    {
+      "title": "Hospet to Mumbai buses – ixigo",
+      "url": "https://www.ixigo.com/buses/hospet-mumbai-sts"
+    },
+    {
+      "title": "Mumbai to Hampi – Holidify",
+      "url": "https://www.holidify.com/places/hampi/how-to-reach/mumbai-to-hampi-625.html"
+    },
+    {
+      "title": "The 10 best hostels in Hampi – Booking.com",
+      "url": "https://www.booking.com/hostels/city/in/hampi.html"
+    },
+    {
+      "title": "Konkan Kanya Express route – Bajaj Finserv",
+      "url": "https://www.bajajfinserv.in/20111-konkan-kanya-exp-train-route"
+    },
+    {
+      "title": "Thivim to Mumbai trains – Goibibo",
+      "url": "https://www.goibibo.com/trains/thivim-to-mankhurd-trains"
+    },
+    {
+      "title": "Hostels in Goa – LBB",
+      "url": "https://lbb.in/goa/new-hostels-will-make-goa-holiday-possible-without-breaking-bank"
+    },
+    {
+      "title": "Mumbai to Goa flights 2026 – HappyFares",
+      "url": "https://www.happyfares.in/blog/?p=2823"
+    }
+  ]
+}
