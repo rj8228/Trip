@@ -37,52 +37,87 @@ function makeTripId(req) {
   return `${d}-${from}-${rand}`;
 }
 
+// Full format lives in PROMPT.md (kept here for reference only).
 const SCHEMA = `{
-  "id": "<trip id>", "status": "done", "createdAt": "<ISO time>", "checkedAt": "<ISO time>",
+  "id": "<trip id>", "status": "done", "createdAt": "<ISO>", "checkedAt": "<ISO>",
   "priceSource": "live" | "estimate",
+  "availabilityChecked": true | false,
   "request": <copy of the trip request>,
-  "summary": "<2-3 sentences: the recommendation and why>",
+  "summary": "<2-3 sentences: the recommendation, and plainly whether it can be booked right now>",
   "options": [{
     "destination": "<place, state>", "depart": "YYYY-MM-DD", "return": "YYYY-MM-DD", "nights": 5,
-    "totalPerPerson": 28900, "fitsBudget": true,
+    "bookable": "ready" | "risky" | "unverified" | "not_bookable",
+    "bookableReason": "<one line: e.g. both trains AVL in SL, hostel has beds>",
+    "totalPerPerson": 0, "fitsBudget": true,
     "breakdown": { "travel": 0, "stay": 0, "food": 0, "local": 0, "activities": 0 },
-    "travel": { "mode": "flight|train|bus", "detail": "<carrier, times, stops>", "price": 0, "source": "<site>", "url": "<https link you used>" },
-    "stay": { "name": "<property>", "detail": "<room/dorm>", "pricePerNight": 0, "total": 0, "source": "<site>", "url": "<https link>" },
+    "legs": [{
+      "direction": "outbound" | "return",
+      "mode": "train" | "flight" | "bus",
+      "name": "<e.g. 12619 Matsyagandha Express / 6E 5321 / VRL Travels AC sleeper>",
+      "from": "<station/airport + code>", "to": "<station/airport + code>",
+      "departAt": "YYYY-MM-DDTHH:MM", "arriveAt": "YYYY-MM-DDTHH:MM",
+      "class": "<SL / 3A / 2A / CC / Economy / AC sleeper>", "quota": "<GN / TQ / LD or null>",
+      "availability": "<exactly as shown: AVL 42 / RAC 12 / GNWL 35 / REGRET / 9 seats left / sold out>",
+      "confirmChance": <0-100 or null>,
+      "fare": 0, "checkedOn": "<site>", "checkedAt": "<ISO>",
+      "bookUrl": "<https link that opens this search for this date if possible>",
+      "alternatives": [{ "name": "<train/flight/bus>", "class": "", "departAt": "", "availability": "", "fare": 0 }]
+    }],
+    "stay": { "name": "<property>", "detail": "<dorm/room>", "available": true | false | null, "pricePerNight": 0, "total": 0,
+              "cancellation": "<e.g. free cancellation until 17 Dec>", "checkedOn": "<site>", "checkedAt": "<ISO>",
+              "bookUrl": "<https link with check-in/out dates>" },
+    "bookingSteps": ["<ordered, scarcest first: what to book, where, which class/date, price>"],
     "why": "<one line>",
     "itinerary": [{ "day": 1, "date": "YYYY-MM-DD", "plan": "<one or two short sentences>" }],
     "tips": ["<short tip>"]
   }],
-  "cheaperDates": [{ "destination": "<place>", "depart": "YYYY-MM-DD", "return": "YYYY-MM-DD", "totalPerPerson": 0, "savesVsRequested": 0, "note": "<why>" }],
+  "rejected": [{ "destination": "<place>", "reason": "<why it was dropped, e.g. all trains WL 120+ on 19 Dec>" }],
+  "cheaperDates": [{ "destination": "", "depart": "", "return": "", "totalPerPerson": 0, "savesVsRequested": 0, "availability": "<status on those dates>", "note": "" }],
   "sources": [{ "title": "<page title>", "url": "<https link>" }]
 }`;
 
 function buildPrompt(req, id) {
   const repo = `${C.owner}/${C.repo}`;
-  return `You are my trip-planning research agent. Research this trip, then save the result to my GitHub repo so my website can show it.
+  const pick = req.destinations && req.destinations !== 'suggest'
+    ? `Start from the destinations I listed (${req.destinations}). If one can't be booked, say why and suggest a bookable replacement.`
+    : 'Choose the destinations yourself: shortlist 5-6 places that suit my budget, dates, trip style and starting city.';
+  return `You are my trip-booking research agent. I want a plan I can BOOK RIGHT NOW: real trains/flights/buses with seat availability for my exact dates, and stays that have beds or rooms on those nights. A nice plan I can't book is useless.
 
 TRIP REQUEST (id: ${id})
 ${JSON.stringify(req, null, 2)}
 
-WHAT TO DO
-1. Destinations: use the ones I listed. If I wrote "suggest" or left it empty, pick the 3 best for my budget, dates, trip style and starting city.
-2. For each destination, find current prices for my exact dates:
-   - Return travel using only the modes I allowed. Prefer Skyscanner, MakeMyTrip or Google Flights for flights, IRCTC/ixigo for trains, redBus for buses. If you can't open those sites, use web search and fare-tracking pages.
-   - Stays matching my stay type (Booking.com, Zostel, The Hosteller, Hostelworld).
-   - Realistic per-person food, local transport and activity costs.
-3. Work out the total per person and whether it fits my budget. Rank: within budget first, then best match to my trip style, then cheapest.
-4. Cheaper dates: for the top 2 options, check shifting the whole trip up to ${req.flexDays} day(s) earlier or later, same length. Report windows that save money.
-5. Write a relaxed day-by-day itinerary for each option (fuller for the top pick). Avoid long travel days.
-6. Be honest: priceSource is "live" only if you saw prices for these exact dates on booking or fare sites; otherwise "estimate". Only include links you actually opened or found. Never invent URLs or prices.
+HOW TO RESEARCH (bookability first, inspiration second)
+1. ${pick}
+2. For every candidate, check transport BOTH WAYS for my exact dates, only in the modes I allowed:
+   - Trains: check seat availability for the date and class on IRCTC, ConfirmTkt, ixigo or RailYatri. Record the status exactly as shown (AVL 42, RAC 8, GNWL 35, REGRET) and the confirmation chance if the site shows it. Try SL, 3A and 2A, and nearby trains or stations.
+   - Flights: Skyscanner, Google Flights or MakeMyTrip for these dates. Record flight number, times and fare.
+   - Buses: redBus or AbhiBus. Record operator, times, seats left and fare.
+   - Note 1-2 backup options for each leg.
+3. Drop any candidate with no workable way there AND back (put it in "rejected" with the reason). ${req.requireConfirmed ? 'I only want CONFIRMED or RAC tickets, or waitlists with 80%+ confirmation chance.' : 'Waitlists with 70%+ confirmation chance are OK but mark the option "risky".'}
+4. For the survivors, check stays matching my stay type (Zostel, The Hosteller, Hostelworld, Booking.com, MakeMyTrip) for my exact nights. Record a specific property, availability, total price and cancellation policy.
+5. Return the best 3 bookable options, ranked: bookable "ready" first, then within budget, then trip-style match, then cheapest.
+6. Verdict for each option:
+   - "ready": transport both ways is AVL/RAC/seats available (or meets my waitlist rule) AND the stay is available.
+   - "risky": a leg is waitlisted or nearly sold out; say exactly which.
+   - "unverified": you could NOT see live availability (for example no browser access). Say so in bookableReason and the summary.
+   - "not_bookable": don't include these as options; list them under "rejected".
+7. Cheaper dates: for the top 2, check shifting the whole trip up to ${req.flexDays} day(s) earlier or later (same length), including availability on those dates.
+8. Booking steps: an ordered checklist per option, scarcest first (usually trains), with the exact train/flight, date, class, quota and price, and where to book. Mention Tatkal timing if relevant.
+9. Itinerary: a relaxed day-by-day plan that fits the real arrival and departure times (e.g. a 3am arrival means a slow first day).
+
+HONESTY RULES
+- Never invent availability, train numbers, timings, fares, hotels or links. If you didn't see it, leave it null and mark the option "unverified".
+- availabilityChecked = true only if you actually saw live seat or room availability. priceSource = "live" only if you saw prices for these exact dates.
+- If you can't open IRCTC, ConfirmTkt or ixigo (no browser), say at the top of the summary: "Availability not checked: run this from a computer with Claude in Chrome."
 
 SAVE THE RESULT
-- Repo: ${repo}, branch ${C.branch}.
-- Create the file trips/${id}.json in exactly this format (INR numbers, no commas or ₹ signs):
-${SCHEMA}
-- Add an entry to trips/index.json (a JSON array; create it if missing): {"id": "${id}", "createdAt": "<ISO>", "title": "<from · dates · budget>", "topPick": "<destination>", "topTotal": <number>}
-- Commit message: "Trip ${id}". More detail on the format is in PROMPT.md in the repo.
+- Repo: ${repo}, branch ${C.branch}. Read PROMPT.md in the repo first: it has the exact JSON format (also at https://raw.githubusercontent.com/${repo}/${C.branch}/PROMPT.md).
+- Create trips/${id}.json in that format: verdict ("bookable"), every leg with availability, the stay with availability, bookingSteps, itinerary, rejected, cheaperDates, sources.
+- Add an entry to trips/index.json: {"id": "${id}", "createdAt": "<ISO>", "title": "<from · dates · budget>", "topPick": "<destination>", "topTotal": <number>, "bookable": "<verdict>"}
+- Commit message: "Trip ${id}".
 - If you can't write to the repo, reply with the complete JSON in one code block so I can paste it into the website.
 
-Finish with a 3-line summary.`;
+Finish with a 3-line summary that says whether I can book it now.`;
 }
 
 const claudeUrl = (prompt) => 'https://claude.ai/new?q=' + encodeURIComponent(prompt);
@@ -115,6 +150,43 @@ function link(url, text) {
   return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(text)} ↗</a>` : esc(text || '');
 }
 
+const VERDICT = {
+  ready: ['good', '✅ Ready to book'],
+  risky: ['warn', '⚠️ Risky'],
+  unverified: ['bad', '❓ Availability not checked'],
+  not_bookable: ['bad', '✕ Not bookable'],
+};
+
+// Colour a seat status: AVL/available = good, RAC or high-chance WL = warn, WL/REGRET/sold out = bad.
+function availClass(text, chance) {
+  const t = String(text || '').toUpperCase();
+  if (!t) return 'info';
+  if (/REGRET|SOLD|NOT AVAIL|CLOSED|NO SEATS/.test(t)) return 'bad';
+  if (/^AVL|AVAILABLE|SEATS? LEFT|\bAVL\b|CNF|CONFIRM/.test(t)) return 'good';
+  if (/RAC/.test(t)) return 'warn';
+  if (/WL/.test(t)) return (num(chance) ?? 0) >= 70 ? 'warn' : 'bad';
+  return 'info';
+}
+const timeOf = (iso) => (iso && /T\d{2}:\d{2}/.test(iso) ? iso.slice(11, 16) : '');
+const dayTime = (iso) => (iso ? `${fmtDate(iso.slice(0, 10))}${timeOf(iso) ? ' ' + timeOf(iso) : ''}` : '');
+
+function renderLeg(l) {
+  const cls = availClass(l.availability, l.confirmChance);
+  const alts = Array.isArray(l.alternatives) ? l.alternatives.filter((a) => a && a.name) : [];
+  return `<div class="legx">
+    <div class="legtop"><span class="dir">${l.direction === 'return' ? 'Return' : 'Outbound'}</span>
+      <b>${esc(l.name || l.mode || '')}</b>${l.class ? ` <span class="muted">· ${esc(l.class)}${l.quota ? ' ' + esc(l.quota) : ''}</span>` : ''}</div>
+    <div class="legroute">${esc(l.from || '')} ${dayTime(l.departAt) ? `<span class="muted">${dayTime(l.departAt)}</span>` : ''} → ${esc(l.to || '')} ${dayTime(l.arriveAt) ? `<span class="muted">${dayTime(l.arriveAt)}</span>` : ''}</div>
+    <div class="row">
+      <span class="tag ${cls}">${esc(l.availability || 'Availability unknown')}${num(l.confirmChance) != null ? ` · ${esc(l.confirmChance)}% chance` : ''}</span>
+      ${num(l.fare) ? `<b>${inr(l.fare)}</b>` : ''}
+      ${l.bookUrl ? link(l.bookUrl, 'Book') : ''}
+    </div>
+    ${l.checkedOn || l.checkedAt ? `<div class="small">Checked on ${esc(l.checkedOn || '?')}${l.checkedAt ? ' · ' + esc(ago(l.checkedAt)) : ''}</div>` : ''}
+    ${alts.length ? `<details class="alts"><summary>Backups (${alts.length})</summary><ul>${alts.map((a) => `<li>${esc(a.name)}${a.class ? ' · ' + esc(a.class) : ''}${a.departAt ? ' · ' + esc(timeOf(a.departAt) || a.departAt) : ''} — <span class="tag ${availClass(a.availability, a.confirmChance)}">${esc(a.availability || '?')}</span>${num(a.fare) ? ' ' + inr(a.fare) : ''}</li>`).join('')}</ul></details>` : ''}
+  </div>`;
+}
+
 function renderOption(o, i, budget) {
   const total = num(o.totalPerPerson);
   const fits = typeof o.fitsBudget === 'boolean' ? o.fitsBudget : (total != null && budget ? total <= budget : null);
@@ -124,20 +196,38 @@ function renderOption(o, i, budget) {
   const maxPart = Math.max(...parts.map(([, v]) => num(v)), 1);
   const itin = Array.isArray(o.itinerary) ? o.itinerary : [];
   const tips = Array.isArray(o.tips) ? o.tips : [];
+  const legs = Array.isArray(o.legs) ? o.legs : [];
+  const steps = Array.isArray(o.bookingSteps) ? o.bookingSteps : [];
   const t = o.travel || {}, s = o.stay || {};
+  const verdict = VERDICT[o.bookable] || VERDICT.unverified;
   return `<article class="ticket">
     <div class="head">
       <div class="rank">Option ${i + 1}${i === 0 ? ' · Top pick' : ''}</div>
       <h3>${esc(o.destination)}</h3>
       <div class="dates">${fmtDate(o.depart)} → ${fmtDate(o.return)}${o.nights ? ` · ${esc(o.nights)} nights` : ''}</div>
       <div class="row"><span class="total">${inr(total)} <small>per person</small></span></div>
-      <div class="row">${fits === true ? `<span class="tag good">${diff != null ? inr(diff) + ' under budget' : 'Within budget'}</span>` : fits === false ? `<span class="tag bad">${diff != null ? inr(-diff) + ' over budget' : 'Over budget'}</span>` : ''}</div>
+      <div class="row">
+        <span class="tag ${verdict[0]}">${verdict[1]}</span>
+        ${fits === true ? `<span class="tag good">${diff != null ? inr(diff) + ' under budget' : 'Within budget'}</span>` : fits === false ? `<span class="tag bad">${diff != null ? inr(-diff) + ' over budget' : 'Over budget'}</span>` : ''}
+      </div>
+      ${o.bookableReason ? `<div class="small">${esc(o.bookableReason)}</div>` : ''}
     </div>
     <div class="perf" aria-hidden="true"></div>
     <div class="body">
-      ${parts.length ? `<div class="bd">${parts.map(([k, v]) => `<div class="l"><span>${k}</span><b>${inr(v)}</b></div><div class="meter"><i style="width:${Math.round((num(v) / maxPart) * 100)}%"></i></div>`).join('')}</div>` : ''}
-      ${t.detail || t.price ? `<div class="leg"><strong>${esc((t.mode || 'Travel').replace(/^./, (c) => c.toUpperCase()))}:</strong> ${esc(t.detail)} ${t.price ? '· ' + inr(t.price) : ''} ${t.source ? '· ' + link(t.url, t.source) : ''}</div>` : ''}
-      ${s.name || s.total ? `<div class="leg"><strong>Stay:</strong> ${esc(s.name)}${s.detail ? ' (' + esc(s.detail) + ')' : ''} ${s.total ? '· ' + inr(s.total) : ''} ${s.source ? '· ' + link(s.url, s.source) : ''}</div>` : ''}
+      ${legs.length ? `<div class="legs">${legs.map(renderLeg).join('')}</div>`
+        : (t.detail || t.price ? `<div class="leg"><strong>${esc((t.mode || 'Travel').replace(/^./, (c) => c.toUpperCase()))}:</strong> ${esc(t.detail)} ${t.price ? '· ' + inr(t.price) : ''} ${t.source ? '· ' + link(t.url, t.source) : ''} <span class="tag bad">No availability info</span></div>` : '')}
+      ${s.name || s.total ? `<div class="legx">
+        <div class="legtop"><span class="dir">Stay</span><b>${esc(s.name)}</b>${s.detail ? ` <span class="muted">· ${esc(s.detail)}</span>` : ''}</div>
+        <div class="row">
+          <span class="tag ${s.available === true ? 'good' : s.available === false ? 'bad' : 'info'}">${s.available === true ? 'Available' : s.available === false ? 'Not available' : 'Availability unknown'}</span>
+          ${num(s.total) ? `<b>${inr(s.total)}</b>` : ''}${num(s.pricePerNight) ? ` <span class="muted">(${inr(s.pricePerNight)}/night)</span>` : ''}
+          ${safeUrl(s.bookUrl || s.url) ? link(s.bookUrl || s.url, s.bookUrl ? 'Book' : (s.source || 'Open')) : ''}
+        </div>
+        ${s.cancellation ? `<div class="small">${esc(s.cancellation)}</div>` : ''}
+        ${s.checkedOn || s.checkedAt ? `<div class="small">Checked on ${esc(s.checkedOn || '?')}${s.checkedAt ? ' · ' + esc(ago(s.checkedAt)) : ''}</div>` : ''}
+      </div>` : ''}
+      ${steps.length ? `<div class="steps-box"><b>Booking checklist</b><ol>${steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}
+      ${parts.length ? `<details class="itin"><summary>Cost breakdown</summary><div class="bd" style="margin-top:8px">${parts.map(([k, v]) => `<div class="l"><span>${k}</span><b>${inr(v)}</b></div><div class="meter"><i style="width:${Math.round((num(v) / maxPart) * 100)}%"></i></div>`).join('')}</div></details>` : ''}
       ${o.why ? `<p class="why">${esc(o.why)}</p>` : ''}
       ${itin.length ? `<details class="itin" ${i === 0 ? 'open' : ''}><summary>Day-by-day plan</summary><ol>${itin.map((d) => `<li><span>Day ${esc(d.day)}</span><div>${esc(d.plan)}</div></li>`).join('')}</ol></details>` : ''}
       ${tips.length ? `<ul class="tips">${tips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
@@ -150,11 +240,15 @@ function renderTrip(trip, el) {
   const budget = num(req.budgetPerPerson);
   const options = Array.isArray(trip.options) ? trip.options : [];
   const cheaper = Array.isArray(trip.cheaperDates) ? trip.cheaperDates : [];
+  const rejected = Array.isArray(trip.rejected) ? trip.rejected : [];
   const sources = (Array.isArray(trip.sources) ? trip.sources : []).filter((s) => safeUrl(s.url));
   const live = trip.priceSource === 'live';
+  const checkedAvail = trip.availabilityChecked === true || options.some((o) => o.bookable === 'ready' || o.bookable === 'risky');
   el.innerHTML = `
+    ${checkedAvail ? '' : `<section class="warnbox"><b>Seat and room availability wasn't checked for this trip.</b> Treat it as an idea, not a bookable plan. For a book-ready plan, run it from a computer with Claude in Chrome so Claude can check IRCTC, ConfirmTkt, Skyscanner and the hostel sites.</section>`}
     <section class="panel summary">
       <div class="row">
+        <span class="tag ${checkedAvail ? 'good' : 'bad'}">${checkedAvail ? 'Availability checked' : 'Availability not checked'}</span>
         <span class="tag ${live ? 'good' : 'warn'}">${live ? 'Live prices' : 'Estimated prices'}</span>
         ${trip.checkedAt ? `<span class="tag info">Checked ${esc(ago(trip.checkedAt))}</span>` : ''}
         ${budget ? `<span class="tag info">Budget ${inr(budget)} pp</span>` : ''}
@@ -162,13 +256,14 @@ function renderTrip(trip, el) {
       <h2>${esc(req.from || '')}${req.depart ? ` · ${fmtDate(req.depart)} → ${fmtDate(req.return)}` : ''}</h2>
       ${trip.summary ? `<p>${esc(trip.summary)}</p>` : ''}
     </section>
-    <section class="tickets">${options.map((o, i) => renderOption(o, i, budget)).join('') || '<p class="empty">No options in this result.</p>'}</section>
+    <section class="tickets">${options.map((o, i) => renderOption(o, i, budget)).join('') || '<p class="empty">No bookable options in this result.</p>'}</section>
     ${cheaper.length ? `<section class="panel"><h2>Cheaper dates</h2>
-      <table class="stack"><thead><tr><th>Destination</th><th>Dates</th><th class="n">Total pp</th><th class="n">Saves</th><th>Note</th></tr></thead><tbody>
-      ${cheaper.map((c) => `<tr><td>${esc(c.destination)}</td><td>${fmtDate(c.depart)} → ${fmtDate(c.return)}</td><td class="n">${inr(c.totalPerPerson)}</td><td class="n">${num(c.savesVsRequested) > 0 ? `<span class="save">${inr(c.savesVsRequested)}</span>` : '–'}</td><td>${esc(c.note)}</td></tr>`).join('')}
+      <table class="stack"><thead><tr><th>Destination</th><th>Dates</th><th class="n">Total pp</th><th class="n">Saves</th><th>Availability</th><th>Note</th></tr></thead><tbody>
+      ${cheaper.map((c) => `<tr><td>${esc(c.destination)}</td><td>${fmtDate(c.depart)} → ${fmtDate(c.return)}</td><td class="n">${inr(c.totalPerPerson)}</td><td class="n">${num(c.savesVsRequested) > 0 ? `<span class="save">${inr(c.savesVsRequested)}</span>` : '–'}</td><td>${c.availability ? `<span class="tag ${availClass(c.availability)}">${esc(c.availability)}</span>` : ''}</td><td>${esc(c.note)}</td></tr>`).join('')}
       </tbody></table></section>` : ''}
+    ${rejected.length ? `<section class="panel"><h2>Considered but dropped</h2><ul class="sources">${rejected.map((r) => `<li><b>${esc(r.destination)}</b>: ${esc(r.reason)}</li>`).join('')}</ul></section>` : ''}
     ${sources.length ? `<section class="panel"><h2>Sources</h2><ul class="sources">${sources.map((s) => `<li>${link(s.url, s.title || s.url)}</li>`).join('')}</ul></section>` : ''}
-    <p class="hint">Always re-check prices on the booking site before you pay.</p>`;
+    <p class="hint">Seats and prices change fast. Book in the checklist order, and re-check each price before you pay.</p>`;
 }
 
 window.Trip = { C, esc, inr, num, fmtDate, ago, makeTripId, buildPrompt, claudeUrl, fetchTrip, fetchIndex, renderTrip, localTrips, saveLocalTrip, getLocalTrip };

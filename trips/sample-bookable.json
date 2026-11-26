@@ -1,0 +1,66 @@
+{
+  "id": "sample-bookable",
+  "status": "done",
+  "createdAt": "2026-11-27T02:10:00+05:30",
+  "checkedAt": "2026-11-27T02:10:00+05:30",
+  "priceSource": "live",
+  "availabilityChecked": true,
+  "request": {
+    "from": "Mumbai", "budgetPerPerson": 15000, "depart": "2026-12-19", "return": "2026-12-27", "flexDays": 2,
+    "travellers": 1, "styles": ["relaxing", "adventure", "beach"], "modes": ["train", "bus"], "stay": "hostel",
+    "destinations": "suggest", "requireConfirmed": true, "notes": ""
+  },
+  "summary": "SAMPLE DATA: shows the layout only. Seat statuses, fares and links are illustrative, not real. In a real result, Gokarna would be ready to book: both trains confirmed-available in sleeper and the hostel has beds every night, at about ₹14k per person.",
+  "options": [
+    {
+      "destination": "Gokarna, Karnataka",
+      "depart": "2026-12-19", "return": "2026-12-27", "nights": 7,
+      "bookable": "ready",
+      "bookableReason": "Sample: outbound AVL in SL, return RAC; hostel shows beds for all 7 nights.",
+      "totalPerPerson": 14080, "fitsBudget": true,
+      "breakdown": { "travel": 1080, "stay": 7000, "food": 3500, "local": 1500, "activities": 1000 },
+      "legs": [
+        {
+          "direction": "outbound", "mode": "train", "name": "Sample train 1 (Mumbai → Gokarna Road)",
+          "from": "Mumbai LTT", "to": "Gokarna Road (GOK)",
+          "departAt": "2026-12-19T15:10", "arriveAt": "2026-12-20T03:00",
+          "class": "SL", "quota": "GN", "availability": "AVL 42 (sample)", "confirmChance": null,
+          "fare": 540, "checkedOn": "Sample", "checkedAt": "2026-11-27T02:05:00+05:30", "bookUrl": null,
+          "alternatives": [{ "name": "Sample train 2", "class": "3A", "departAt": "2026-12-19T22:30", "availability": "GNWL 18 (sample)", "confirmChance": 85, "fare": 1430 }]
+        },
+        {
+          "direction": "return", "mode": "train", "name": "Sample train 1 (Gokarna Road → Mumbai)",
+          "from": "Gokarna Road (GOK)", "to": "Mumbai LTT",
+          "departAt": "2026-12-26T18:06", "arriveAt": "2026-12-27T06:35",
+          "class": "SL", "quota": "GN", "availability": "RAC 6 (sample)", "confirmChance": null,
+          "fare": 540, "checkedOn": "Sample", "checkedAt": "2026-11-27T02:06:00+05:30", "bookUrl": null,
+          "alternatives": [{ "name": "Sample AC sleeper bus", "class": "AC sleeper", "departAt": "2026-12-26T19:00", "availability": "9 seats left (sample)", "fare": 1500 }]
+        }
+      ],
+      "stay": { "name": "Sample beach hostel, Kudle", "detail": "6-bed dorm", "available": true, "pricePerNight": 1000, "total": 7000,
+                "cancellation": "Free cancellation until 17 Dec (sample)", "checkedOn": "Sample", "checkedAt": "2026-11-27T02:08:00+05:30", "bookUrl": null },
+      "bookingSteps": [
+        "Book the outbound train first: SL, General quota, 19 Dec (AVL 42).",
+        "Book the return train: SL, 26 Dec (RAC 6). If it moves to waitlist, take the AC sleeper bus backup.",
+        "Book the hostel dorm for 19–26 Dec, with free cancellation.",
+        "Message the hostel about the 3am arrival."
+      ],
+      "why": "Quiet beaches, cliff treks and a temple town, reached by cheap overnight trains.",
+      "itinerary": [
+        { "day": 1, "date": "2026-12-19", "plan": "Afternoon train along the Konkan coast." },
+        { "day": 2, "date": "2026-12-20", "plan": "Arrive about 3am, sleep in, easy evening on Main Beach." },
+        { "day": 3, "date": "2026-12-21", "plan": "Mahabaleshwar Temple, then walk over the headland to Kudle for sunset." },
+        { "day": 4, "date": "2026-12-22", "plan": "Beach trek Kudle → Om → Half Moon → Paradise, boat back." }
+      ],
+      "tips": ["Book the trains today; Konkan routes fill fast in December."]
+    }
+  ],
+  "rejected": [
+    { "destination": "North Goa", "reason": "Sample: all trains on 19 Dec at REGRET or WL 100+, and Christmas-week hostels over budget." },
+    { "destination": "Rishikesh", "reason": "Sample: flights are over budget, and the train needs two days each way." }
+  ],
+  "cheaperDates": [
+    { "destination": "Gokarna, Karnataka", "depart": "2026-12-18", "return": "2026-12-26", "totalPerPerson": 13600, "savesVsRequested": 480, "availability": "AVL 60 (sample)", "note": "Sample: Friday departure is a bit cheaper and has more seats." }
+  ],
+  "sources": []
+}

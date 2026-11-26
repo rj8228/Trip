@@ -24,6 +24,7 @@
   <!-- FORM VIEW -->
   <form id="form" class="panel" novalidate>
     <h2>Where can my budget take me?</h2>
+    <p class="hint">Claude checks real seat and room availability for your dates and only suggests trips you can book. For the most accurate result, open the Claude chat on a computer with Claude in Chrome.</p>
     <div class="grid">
       <div><label class="f" for="from">Starting city</label><input id="from" value="Mumbai" autocomplete="off" /></div>
       <div><label class="f" for="budget">Budget per person (₹)</label><input id="budget" type="number" inputmode="numeric" value="30000" step="1000" min="2000" /></div>
@@ -53,8 +54,13 @@
         <label class="chip"><input type="checkbox" value="bus" /><span>Bus</span></label>
       </div></div>
 
-    <div class="field"><label class="f" for="dests">Destinations to compare</label>
-      <input id="dests" value="Varkala, Rishikesh, Shillong" placeholder="e.g. Varkala, Rishikesh, or leave empty and Claude suggests 3" /></div>
+    <div class="field"><label class="f" for="dests">Destinations <span style="font-weight:400">(optional)</span></label>
+      <input id="dests" value="" placeholder="Leave empty and Claude picks the best bookable places" /></div>
+
+    <div class="field"><label class="f">Tickets</label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" id="requireConfirmed" checked /><span>Only trips with confirmed / RAC tickets</span></label>
+      </div></div>
 
     <div class="field"><label class="f" for="notes">Anything else?</label>
       <textarea id="notes" placeholder="e.g. not too taxing, vegetarian food, avoid long drives">Relaxing with a bit of adventure, avoid long travel days.</textarea></div>
@@ -112,6 +118,7 @@ function readForm() {
     modes: checked('modes'),
     stay: $('stay').value,
     destinations: $('dests').value.trim() || 'suggest',
+    requireConfirmed: $('requireConfirmed').checked,
     notes: $('notes').value.trim(),
   };
 }

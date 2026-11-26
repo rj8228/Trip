@@ -12,5 +12,13 @@
     "title": "Mumbai · 19–27 Dec · ₹15k",
     "topPick": "Gokarna",
     "topTotal": 14080
+  },
+  {
+    "id": "sample-bookable",
+    "createdAt": "2026-11-27T02:10:00+05:30",
+    "title": "Mumbai · 19–27 Dec · ₹15k (sample layout)",
+    "topPick": "Gokarna, Karnataka",
+    "topTotal": 14080,
+    "bookable": "ready"
   }
 ]

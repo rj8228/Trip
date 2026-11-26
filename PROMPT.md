@@ -1,74 +1,116 @@
-# Instructions for Claude: trip research
+# Instructions for Claude: book-ready trip research
 
-The website (`index.html`) sends Claude a prompt with a **trip request** and a **trip id**. This file is the full reference for what to do and how to save the result.
+The website sends Claude a **trip request** and a **trip id**. The goal is a plan the user can **book right now**: real transport with seat availability for the exact dates, and stays with beds or rooms on those nights. A plan that can't be booked is useless.
 
-## 1. Research
+## 1. Research order: bookability first
 
-- **Destinations:** use the ones in `request.destinations`. If it says `suggest`, pick the 3 best for the budget, dates, trip style and starting city.
-- **Travel:** return journey, using only the modes in `request.modes`.
-  - Flights: Skyscanner, MakeMyTrip, Google Flights (fare trackers like HappyFares are fine as a fallback).
-  - Trains: IRCTC, ixigo, ConfirmTkt. Note waitlist risk in December.
-  - Buses: redBus, AbhiBus.
-- **Stay** that matches `request.stay`:
-  - `hostel`: Zostel, The Hosteller, Hostelworld, Booking.com (hostels)
-  - `budget` / `mid` / `luxury`: Booking.com, MakeMyTrip, Agoda
-- **Daily costs:** realistic per-person food, local transport (airport transfers, cabs, scooters) and activities.
-- **Cheaper dates:** for the top 2 options, shift the whole trip up to `request.flexDays` days earlier or later, keeping the same length. Report only windows you priced.
-- **Itinerary:** relaxed, with no long travel days, and fuller for the top pick.
+1. **Candidates:** if `request.destinations` is `suggest`, shortlist 5–6 places that fit the budget, dates, trip style and starting city. Otherwise start from the listed places and propose a bookable replacement for any that fail.
+2. **Transport both ways, exact dates**, only in `request.modes`:
+   - **Trains:** check seat availability for the date and class on IRCTC, ConfirmTkt, ixigo or RailYatri. Record the status exactly as shown (`AVL 42`, `RAC 8`, `GNWL 35`, `REGRET`) and the confirmation chance if shown. Try SL, 3A and 2A, other trains on the route, and nearby stations.
+   - **Flights:** Skyscanner, Google Flights or MakeMyTrip. Record flight number, times and fare.
+   - **Buses:** redBus or AbhiBus. Record operator, times, seats left and fare.
+   - Keep 1–2 backups per leg.
+3. **Filter:** drop candidates with no workable way there **and** back. List them in `rejected` with the reason.
+   - If `request.requireConfirmed` is true: only AVL, RAC, or waitlist with 80%+ confirmation chance.
+   - Otherwise a waitlist with 70%+ chance is OK, but the option is `risky`.
+4. **Stays** for the exact nights, matching `request.stay`:
+   - `hostel`: Zostel, The Hosteller, Hostelworld, Booking.com (hostels)
+   - `budget` / `mid` / `luxury`: Booking.com, MakeMyTrip, Agoda
 
-## 2. Honesty rules
+   Record a specific property, whether it's available, the total price and the cancellation policy.
+5. **Rank the best 3:** `ready` first, then within budget, then trip-style match, then cheapest.
+6. **Cheaper dates:** for the top 2, shift the whole trip up to `request.flexDays` days (same length) and include availability on those dates.
+7. **Booking steps:** an ordered checklist, scarcest first (usually trains): exact train/flight, date, class, quota, price, and where to book. Mention Tatkal timing (opens 10:00 AC / 11:00 non-AC, one day before travel) if a leg depends on it.
+8. **Itinerary** that fits the real arrival and departure times.
 
-- `priceSource` is `"live"` only if you saw prices for these exact dates on a booking or fare site. Otherwise it's `"estimate"`.
-- Only include URLs you actually opened or found in search results. Never invent prices, links, hotels or flight numbers.
-- `totalPerPerson` = travel + stay + food + local + activities, per person, in INR.
+## 2. Verdicts
 
-## 3. Save the result
+| `bookable` | Meaning |
+|---|---|
+| `ready` | Transport both ways is AVL/RAC/seats available (or meets the waitlist rule) **and** the stay is available |
+| `risky` | A leg is waitlisted or nearly sold out. Say which in `bookableReason` |
+| `unverified` | Live availability couldn't be seen (for example no browser). Say so plainly |
+| `not_bookable` | Don't return as an option. Put it in `rejected` |
 
-Write `trips/<id>.json` on the `main` branch:
+## 3. Honesty rules
 
-```json
+- Never invent availability, train numbers, timings, fares, hotels or links. If you didn't see it, use `null` and mark the option `unverified`.
+- `availabilityChecked: true` only if you actually saw live seat or room availability. `priceSource: "live"` only if you saw prices for these exact dates.
+- Without browser access to IRCTC, ConfirmTkt or ixigo, start the summary with: **"Availability not checked: run this from a computer with Claude in Chrome."**
+
+## 4. Save the result
+
+Write `trips/<id>.json` on `main` in exactly this format (INR numbers, no commas or ₹):
+
+```
 {
-  "id": "261214-mumbai-ab12",
-  "status": "done",
-  "createdAt": "2026-11-27T01:20:00+05:30",
-  "checkedAt": "2026-11-27T01:20:00+05:30",
-  "priceSource": "estimate",
-  "request": { "...": "copy of the trip request" },
-  "summary": "2-3 sentences: the recommendation and why.",
-  "options": [
-    {
-      "destination": "Rishikesh + Landour, Uttarakhand",
-      "depart": "2026-12-14",
-      "return": "2026-12-19",
-      "nights": 5,
-      "totalPerPerson": 28900,
-      "fitsBudget": true,
-      "breakdown": { "travel": 16424, "stay": 4500, "food": 3000, "local": 3000, "activities": 2000 },
-      "travel": { "mode": "flight", "detail": "IndiGo non-stop BOM→DED", "price": 16424, "source": "Skyscanner", "url": "https://..." },
-      "stay": { "name": "Zostel Rishikesh", "detail": "6-bed dorm", "pricePerNight": 900, "total": 4500, "source": "Zostel", "url": "https://..." },
-      "why": "One line on why this option.",
-      "itinerary": [{ "day": 1, "date": "2026-12-14", "plan": "Short plan for the day." }],
-      "tips": ["Short practical tip."]
-    }
-  ],
-  "cheaperDates": [
-    { "destination": "Varkala, Kerala", "depart": "2026-12-16", "return": "2026-12-21", "totalPerPerson": 29900, "savesVsRequested": 1286, "note": "Why it's cheaper." }
-  ],
-  "sources": [{ "title": "Page title", "url": "https://..." }]
+  "id": "<trip id>", "status": "done", "createdAt": "<ISO>", "checkedAt": "<ISO>",
+  "priceSource": "live" | "estimate",
+  "availabilityChecked": true | false,
+  "request": <copy of the trip request>,
+  "summary": "<2-3 sentences: the recommendation, and plainly whether it can be booked right now>",
+  "options": [{
+    "destination": "<place, state>", "depart": "YYYY-MM-DD", "return": "YYYY-MM-DD", "nights": 5,
+    "bookable": "ready" | "risky" | "unverified" | "not_bookable",
+    "bookableReason": "<one line: e.g. both trains AVL in SL, hostel has beds>",
+    "totalPerPerson": 0, "fitsBudget": true,
+    "breakdown": { "travel": 0, "stay": 0, "food": 0, "local": 0, "activities": 0 },
+    "legs": [{
+      "direction": "outbound" | "return",
+      "mode": "train" | "flight" | "bus",
+      "name": "<e.g. 12619 Matsyagandha Express / 6E 5321 / VRL Travels AC sleeper>",
+      "from": "<station/airport + code>", "to": "<station/airport + code>",
+      "departAt": "YYYY-MM-DDTHH:MM", "arriveAt": "YYYY-MM-DDTHH:MM",
+      "class": "<SL / 3A / 2A / CC / Economy / AC sleeper>", "quota": "<GN / TQ / LD or null>",
+      "availability": "<exactly as shown: AVL 42 / RAC 12 / GNWL 35 / REGRET / 9 seats left / sold out>",
+      "confirmChance": <0-100 or null>,
+      "fare": 0, "checkedOn": "<site>", "checkedAt": "<ISO>",
+      "bookUrl": "<https link that opens this search for this date if possible>",
+      "alternatives": [{ "name": "<train/flight/bus>", "class": "", "departAt": "", "availability": "", "fare": 0 }]
+    }],
+    "stay": { "name": "<property>", "detail": "<dorm/room>", "available": true | false | null, "pricePerNight": 0, "total": 0,
+              "cancellation": "<e.g. free cancellation until 17 Dec>", "checkedOn": "<site>", "checkedAt": "<ISO>",
+              "bookUrl": "<https link with check-in/out dates>" },
+    "bookingSteps": ["<ordered, scarcest first: what to book, where, which class/date, price>"],
+    "why": "<one line>",
+    "itinerary": [{ "day": 1, "date": "YYYY-MM-DD", "plan": "<one or two short sentences>" }],
+    "tips": ["<short tip>"]
+  }],
+  "rejected": [{ "destination": "<place>", "reason": "<why it was dropped, e.g. all trains WL 120+ on 19 Dec>" }],
+  "cheaperDates": [{ "destination": "", "depart": "", "return": "", "totalPerPerson": 0, "savesVsRequested": 0, "availability": "<status on those dates>", "note": "" }],
+  "sources": [{ "title": "<page title>", "url": "<https link>" }]
 }
 ```
 
-Rules:
-- All money values are plain numbers in INR (no commas, no ₹).
-- Order `options` best first: within budget, then best match to the trip style, then cheapest.
-- Dates are `YYYY-MM-DD`.
-
-Then add an entry to `trips/index.json` (a JSON array):
+Example of one option, filled in:
 
 ```json
-{ "id": "261214-mumbai-ab12", "createdAt": "2026-11-27T01:20:00+05:30", "title": "Mumbai · 14–20 Dec · ₹30k", "topPick": "Rishikesh + Landour", "topTotal": 28900 }
+{
+  "destination": "Gokarna, Karnataka",
+  "depart": "2026-12-19", "return": "2026-12-27", "nights": 7,
+  "bookable": "ready",
+  "bookableReason": "Both trains AVL in SL; Zostel has dorm beds all 7 nights",
+  "totalPerPerson": 14080, "fitsBudget": true,
+  "breakdown": { "travel": 1080, "stay": 7000, "food": 3500, "local": 1500, "activities": 1000 },
+  "legs": [{
+    "direction": "outbound", "mode": "train", "name": "12619 Matsyagandha Express",
+    "from": "Mumbai LTT", "to": "Gokarna Road (GOK)",
+    "departAt": "2026-12-19T15:10", "arriveAt": "2026-12-20T03:00",
+    "class": "SL", "quota": "GN", "availability": "AVL 42", "confirmChance": null,
+    "fare": 540, "checkedOn": "ConfirmTkt", "checkedAt": "2026-11-27T02:00:00+05:30",
+    "bookUrl": "https://...",
+    "alternatives": [{ "name": "...", "class": "3A", "departAt": "...", "availability": "RAC 4", "fare": 1430 }]
+  }],
+  "stay": { "name": "Zostel Gokarna", "detail": "6-bed dorm", "available": true, "pricePerNight": 1000, "total": 7000,
+            "cancellation": "Free until 17 Dec", "checkedOn": "Zostel", "checkedAt": "...", "bookUrl": "https://..." },
+  "bookingSteps": ["Book 12619 SL GN for 19 Dec on IRCTC (AVL 42, ₹540)", "Book 12620 SL for 26 Dec", "Book Zostel dorm 19–26 Dec"],
+  "itinerary": [{ "day": 1, "date": "2026-12-19", "plan": "..." }],
+  "tips": ["..."]
+}
 ```
 
-Commit message: `Trip <id>`.
+Also include `rejected: [{destination, reason}]`, `cheaperDates`, and `sources`.
 
-If you can't write to the repo, reply with the complete trip JSON in a single code block. The website has a "paste JSON" box for this.
+Add an entry to `trips/index.json`: `{ id, createdAt, title, topPick, topTotal, bookable }`. Commit message: `Trip <id>`.
+
+If you can't write to the repo, reply with the complete trip JSON in a single code block. The website has a paste box.
