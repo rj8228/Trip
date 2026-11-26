@@ -1,0 +1,90 @@
+{
+  "id": "sample-varkala",
+  "status": "done",
+  "createdAt": "2026-11-27T01:20:00+05:30",
+  "checkedAt": "2026-11-27T01:20:00+05:30",
+  "priceSource": "estimate",
+  "request": {
+    "from": "Mumbai",
+    "budgetPerPerson": 30000,
+    "depart": "2026-12-14",
+    "return": "2026-12-20",
+    "flexDays": 2,
+    "travellers": 1,
+    "styles": ["relaxing", "adventure"],
+    "modes": ["flight", "train"],
+    "stay": "hostel",
+    "destinations": "Varkala, Rishikesh, Shillong",
+    "notes": "Not too taxing, a bit of adventure"
+  },
+  "summary": "Sample trip (fare snapshots from late November, not live prices). Rishikesh is the cheapest option and the only one under ₹30k. Varkala is about ₹1.2k over budget, but moving it to Wed 16 Dec brings it under. Shillong is over budget because of airfare and the long transfer from Guwahati.",
+  "options": [
+    {
+      "destination": "Rishikesh + Landour, Uttarakhand",
+      "depart": "2026-12-14",
+      "return": "2026-12-19",
+      "nights": 5,
+      "totalPerPerson": 28900,
+      "fitsBudget": true,
+      "breakdown": { "travel": 16424, "stay": 4500, "food": 3000, "local": 3000, "activities": 2000 },
+      "travel": { "mode": "flight", "detail": "BOM→DED out Mon 14 Dec, back Sat 19 Dec, non-stop", "price": 16424, "source": "HappyFares fare snapshot", "url": "https://www.happyfares.in/flights/mumbai-to-dehradun-flights" },
+      "stay": { "name": "Riverside hostel (3 nights) + Landour hostel (2 nights)", "detail": "Dorm beds", "pricePerNight": 900, "total": 4500, "source": "Estimate", "url": "https://www.booking.com/" },
+      "why": "Cheapest flights for these dates, with cold weather, rafting and quiet walks in Landour.",
+      "itinerary": [
+        { "day": 1, "date": "2026-12-14", "plan": "Fly to Dehradun, then 35 min to Rishikesh. Evening Ganga aarti at Parmarth Niketan." },
+        { "day": 2, "date": "2026-12-15", "plan": "Morning rafting on the Shivpuri stretch. Cafés near Laxman Jhula, sunset by the river." },
+        { "day": 3, "date": "2026-12-16", "plan": "Slow morning, optional zipline. Easy waterfall walk in the afternoon." },
+        { "day": 4, "date": "2026-12-17", "plan": "Drive up to Landour (about 2.5 hrs). Char Dukan and Lal Tibba at sunset." },
+        { "day": 5, "date": "2026-12-18", "plan": "George Everest trek in the morning, Camel's Back Road in the evening." },
+        { "day": 6, "date": "2026-12-19", "plan": "Breakfast with a view, drive to Dehradun airport, fly home." }
+      ],
+      "tips": ["Pack thermals: nights drop to about 3°C in Landour.", "Book one cab for the Rishikesh → Landour → airport legs.", "Saturday return saves about ₹1,100 over Sunday."]
+    },
+    {
+      "destination": "Varkala, Kerala",
+      "depart": "2026-12-14",
+      "return": "2026-12-19",
+      "nights": 5,
+      "totalPerPerson": 31186,
+      "fitsBudget": false,
+      "breakdown": { "travel": 18486, "stay": 5500, "food": 3200, "local": 2500, "activities": 1500 },
+      "travel": { "mode": "flight", "detail": "BOM→TRV out Mon 14 Dec, back Sat 19 Dec, non-stop", "price": 18486, "source": "HappyFares fare snapshot", "url": "https://www.happyfares.in/flights/mumbai-to-trivandrum-flights" },
+      "stay": { "name": "Cliff-top hostel, North Cliff", "detail": "Dorm bed", "pricePerNight": 1100, "total": 5500, "source": "Estimate", "url": "https://www.booking.com/" },
+      "why": "The most relaxing option: cliff beaches, surfing and backwaters, with a short airport transfer.",
+      "itinerary": [
+        { "day": 1, "date": "2026-12-14", "plan": "Fly to Trivandrum, cab to Varkala (1.5 hrs). Sunset at North Cliff." },
+        { "day": 2, "date": "2026-12-15", "plan": "Beginner surf lesson, Papanasam beach, Ayurvedic massage." },
+        { "day": 3, "date": "2026-12-16", "plan": "Sunrise canoe at Munroe Island, Jatayu Earth's Center in the afternoon." },
+        { "day": 4, "date": "2026-12-17", "plan": "Kappil beach and backwater kayaking, Edava in the evening." },
+        { "day": 5, "date": "2026-12-18", "plan": "Free day: cafés, cliff walk, sunset swim where lifeguards are on duty." },
+        { "day": 6, "date": "2026-12-19", "plan": "Slow breakfast, cab to the airport, fly home." }
+      ],
+      "tips": ["Swim only where lifeguards are on duty.", "Book cliff-top rooms early in December."]
+    },
+    {
+      "destination": "Shillong + Cherrapunji, Meghalaya",
+      "depart": "2026-12-14",
+      "return": "2026-12-20",
+      "nights": 6,
+      "totalPerPerson": 36257,
+      "fitsBudget": false,
+      "breakdown": { "travel": 19257, "stay": 7200, "food": 3800, "local": 4000, "activities": 2000 },
+      "travel": { "mode": "flight", "detail": "BOM→GAU out Mon 14 Dec, back Sun 20 Dec", "price": 19257, "source": "HappyFares fare snapshot", "url": "https://www.happyfares.in/flights/mumbai-to-guwahati-flights" },
+      "stay": { "name": "Homestays in Shillong and Sohra", "detail": "Private rooms", "pricePerNight": 1200, "total": 7200, "source": "Estimate", "url": "https://www.booking.com/" },
+      "why": "The most adventurous option (root bridges, Dawki), but over budget and with the most travel time.",
+      "itinerary": [
+        { "day": 1, "date": "2026-12-14", "plan": "Fly to Guwahati, shared cab to Shillong (3 hrs)." }
+      ],
+      "tips": ["Only worth it if you find a much cheaper fare."]
+    }
+  ],
+  "cheaperDates": [
+    { "destination": "Varkala, Kerala", "depart": "2026-12-16", "return": "2026-12-21", "totalPerPerson": 29900, "savesVsRequested": 1286, "note": "Wednesday departure is cheaper; takes Varkala under budget." },
+    { "destination": "Rishikesh + Landour, Uttarakhand", "depart": "2026-12-15", "return": "2026-12-20", "totalPerPerson": 28700, "savesVsRequested": 200, "note": "Practically the same. Keep your dates." }
+  ],
+  "sources": [
+    { "title": "HappyFares: Mumbai–Dehradun December fares", "url": "https://www.happyfares.in/flights/mumbai-to-dehradun-flights" },
+    { "title": "HappyFares: Mumbai–Trivandrum December fares", "url": "https://www.happyfares.in/flights/mumbai-to-trivandrum-flights" },
+    { "title": "HappyFares: Mumbai–Guwahati December fares", "url": "https://www.happyfares.in/flights/mumbai-to-guwahati-flights" }
+  ]
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My Trips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div><h1>My trips</h1><p>Every trip Claude has researched and saved to the repo.</p></div>
+    <nav class="row"><a href="./">New trip</a></nav>
+  </div>
+</header>
+<main>
+  <section class="panel">
+    <h2>Saved trips</h2>
+    <div id="saved" class="list"><p class="empty">Loading…</p></div>
+  </section>
+  <section class="panel" id="pendingPanel">
+    <h2>Started on this device</h2>
+    <p class="hint">Trips you sent to Claude from this browser. They move to "Saved trips" once Claude saves the result.</p>
+    <div id="pending" class="list"></div>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+{
+const T = window.Trip;
+const $ = (id) => document.getElementById(id);
+(async () => {
+  const index = await T.fetchIndex();
+  const list = (Array.isArray(index) ? index : []).slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  const savedIds = new Set(list.map((t) => t.id));
+  $('saved').innerHTML = list.length ? list.map((t) => `
+    <a class="item" href="./#${encodeURIComponent(t.id)}">
+      <span><b>${T.esc(t.title || t.id)}</b><br><small>${T.esc(t.topPick ? 'Top pick: ' + t.topPick : '')} · ${T.esc(T.ago(t.createdAt))}</small></span>
+      <b>${T.num(t.topTotal) ? T.inr(t.topTotal) : ''}</b>
+    </a>`).join('') : '<p class="empty">No saved trips yet.</p>';
+
+  const pending = T.localTrips().filter((t) => !savedIds.has(t.id));
+  $('pending').innerHTML = pending.length ? pending.map((t) => `
+    <a class="item" href="./#${encodeURIComponent(t.id)}">
+      <span><b>${T.esc(t.title)}</b><br><small>${t.pasted ? 'Pasted result' : 'Waiting for Claude'} · ${T.esc(T.ago(t.createdAt))}</small></span>
+      <span class="tag ${t.pasted ? 'info' : 'warn'}">${t.pasted ? 'Local' : 'Pending'}</span>
+    </a>`).join('') : '<p class="empty">Nothing pending.</p>';
+})();
+}
+</script>
+</body>
+</html>

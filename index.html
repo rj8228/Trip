@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trip Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div>
+      <h1>Trip Planner</h1>
+      <p>Tell it your budget and dates. Claude researches the options and they show up here.</p>
+    </div>
+    <nav class="row"><a href="./" id="newLink">New trip</a><a href="trips.html">My trips</a></nav>
+  </div>
+</header>
+
+<main>
+  <!-- FORM VIEW -->
+  <form id="form" class="panel" novalidate>
+    <h2>Where can my budget take me?</h2>
+    <div class="grid">
+      <div><label class="f" for="from">Starting city</label><input id="from" value="Mumbai" autocomplete="off" /></div>
+      <div><label class="f" for="budget">Budget per person (₹)</label><input id="budget" type="number" inputmode="numeric" value="30000" step="1000" min="2000" /></div>
+      <div><label class="f" for="depart">Leave on</label><input id="depart" type="date" value="2026-12-14" /></div>
+      <div><label class="f" for="ret">Come back on</label><input id="ret" type="date" value="2026-12-20" /></div>
+      <div><label class="f" for="travellers">Travellers</label><input id="travellers" type="number" inputmode="numeric" value="1" min="1" max="10" /></div>
+      <div><label class="f" for="flex">Date flexibility</label>
+        <select id="flex"><option value="0">Fixed dates</option><option value="1">± 1 day</option><option value="2" selected>± 2 days</option><option value="3">± 3 days</option></select></div>
+      <div><label class="f" for="stay">Stay</label>
+        <select id="stay"><option value="hostel">Hostels (Zostel, Hosteller…)</option><option value="budget">Budget hotels</option><option value="mid">Mid-range hotels</option><option value="luxury">5-star</option></select></div>
+    </div>
+
+    <div class="field"><label class="f">Trip style</label>
+      <div class="chips" id="styles">
+        <label class="chip"><input type="checkbox" value="relaxing" checked /><span>Relaxing</span></label>
+        <label class="chip"><input type="checkbox" value="adventure" checked /><span>A bit of adventure</span></label>
+        <label class="chip"><input type="checkbox" value="beach" /><span>Beach</span></label>
+        <label class="chip"><input type="checkbox" value="mountains" /><span>Mountains</span></label>
+        <label class="chip"><input type="checkbox" value="culture" /><span>Culture</span></label>
+        <label class="chip"><input type="checkbox" value="nature" /><span>Nature</span></label>
+      </div></div>
+
+    <div class="field"><label class="f">How I'm happy to travel</label>
+      <div class="chips" id="modes">
+        <label class="chip"><input type="checkbox" value="flight" checked /><span>Flight</span></label>
+        <label class="chip"><input type="checkbox" value="train" checked /><span>Train</span></label>
+        <label class="chip"><input type="checkbox" value="bus" /><span>Bus</span></label>
+      </div></div>
+
+    <div class="field"><label class="f" for="dests">Destinations to compare</label>
+      <input id="dests" value="Varkala, Rishikesh, Shillong" placeholder="e.g. Varkala, Rishikesh, or leave empty and Claude suggests 3" /></div>
+
+    <div class="field"><label class="f" for="notes">Anything else?</label>
+      <textarea id="notes" placeholder="e.g. not too taxing, vegetarian food, avoid long drives">Relaxing with a bit of adventure, avoid long travel days.</textarea></div>
+
+    <div class="row field">
+      <button class="btn primary" type="submit">Plan with Claude</button>
+      <span id="formErr" class="err" role="alert"></span>
+    </div>
+  </form>
+
+  <!-- TRIP VIEW -->
+  <section id="tripView" class="hidden">
+    <div id="waiting" class="board hidden">
+      <h2 id="waitTitle">Waiting for Claude</h2>
+      <div class="status"><span class="dot" aria-hidden="true"></span><span id="waitStatus">Checking for results every 30 seconds…</span></div>
+      <ol class="steps">
+        <li><b>Open in Claude</b> (or copy the prompt into a new Claude chat).</li>
+        <li>Claude researches prices and saves the result to the <code id="repoName"></code> repo.</li>
+        <li>This page updates by itself, about 1–2 minutes after Claude saves.</li>
+      </ol>
+      <div class="row">
+        <a id="openClaude" class="btn claude" target="_blank" rel="noopener">Open in Claude</a>
+        <button id="copyPrompt" class="btn" type="button">Copy prompt</button>
+        <button id="checkNow" class="btn" type="button">Check now</button>
+      </div>
+      <details class="prompt"><summary>See the prompt</summary><pre id="promptText"></pre></details>
+      <details class="prompt paste"><summary>Claude couldn't save to GitHub? Paste its JSON here</summary>
+        <textarea id="pasteBox" placeholder='{"id": "...", "options": [...]}'></textarea>
+        <div class="row" style="margin-top:8px"><button id="pasteBtn" class="btn" type="button">Show result</button><span id="pasteErr" class="err"></span></div>
+      </details>
+    </div>
+    <div id="results"></div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+{
+const T = window.Trip;
+const $ = (id) => document.getElementById(id);
+let pollTimer = null, tickTimer = null;
+
+function checked(id) { return [...$(id).querySelectorAll('input:checked')].map((i) => i.value); }
+
+function readForm() {
+  return {
+    from: $('from').value.trim(),
+    budgetPerPerson: Number($('budget').value),
+    depart: $('depart').value,
+    return: $('ret').value,
+    flexDays: Number($('flex').value),
+    travellers: Number($('travellers').value) || 1,
+    styles: checked('styles'),
+    modes: checked('modes'),
+    stay: $('stay').value,
+    destinations: $('dests').value.trim() || 'suggest',
+    notes: $('notes').value.trim(),
+  };
+}
+
+function validate(r) {
+  if (!r.from) return 'Add a starting city.';
+  if (!r.budgetPerPerson || r.budgetPerPerson < 2000) return 'Add a budget per person.';
+  if (!r.depart || !r.return || r.return <= r.depart) return 'Pick dates (coming back after leaving).';
+  if (!r.modes.length) return 'Pick at least one way to travel.';
+  return '';
+}
+
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const req = readForm();
+  const err = validate(req);
+  $('formErr').textContent = err;
+  if (err) return;
+  const id = T.makeTripId(req);
+  const prompt = T.buildPrompt(req, id);
+  T.saveLocalTrip({ id, createdAt: new Date().toISOString(), title: `${req.from} · ${T.fmtDate(req.depart)} → ${T.fmtDate(req.return)} · ₹${req.budgetPerPerson.toLocaleString('en-IN')}`, prompt, request: req });
+  location.hash = id;
+});
+
+function showForm() {
+  stopPolling();
+  $('form').classList.remove('hidden');
+  $('tripView').classList.add('hidden');
+}
+
+function stopPolling() { clearInterval(pollTimer); clearInterval(tickTimer); pollTimer = tickTimer = null; }
+
+async function check(id, startedAt) {
+  $('waitStatus').textContent = 'Checking…';
+  const trip = await T.fetchTrip(id);
+  if (trip) { showResult(trip); return true; }
+  const local = T.getLocalTrip(id);
+  if (local?.pasted) { showResult(local.pasted); return true; }
+  const mins = Math.floor((Date.now() - startedAt) / 60000);
+  $('waitStatus').textContent = `No result yet${mins ? ` (${mins} min)` : ''}. Checking again in 30 seconds…`;
+  return false;
+}
+
+function showResult(trip) {
+  stopPolling();
+  $('waiting').classList.add('hidden');
+  T.renderTrip(trip, $('results'));
+}
+
+async function showTrip(id) {
+  stopPolling();
+  $('form').classList.add('hidden');
+  $('tripView').classList.remove('hidden');
+  $('results').innerHTML = '';
+  $('waiting').classList.remove('hidden');
+  window.scrollTo(0, 0);
+
+  const local = T.getLocalTrip(id);
+  $('repoName').textContent = `${T.C.owner}/${T.C.repo}`;
+  $('waitTitle').textContent = local ? local.title : `Trip ${id}`;
+  const prompt = local?.prompt || '';
+  $('promptText').textContent = prompt || 'This trip was started on another device, so the prompt is not saved here. Results will still show up when they are ready.';
+  $('openClaude').classList.toggle('hidden', !prompt);
+  $('copyPrompt').classList.toggle('hidden', !prompt);
+  if (prompt) $('openClaude').href = T.claudeUrl(prompt);
+
+  const startedAt = Date.parse(local?.createdAt) || Date.now();
+  if (await check(id, startedAt)) return;
+  pollTimer = setInterval(() => check(id, startedAt), T.C.pollEveryMs);
+  $('checkNow').onclick = () => check(id, startedAt);
+}
+
+$('copyPrompt').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('promptText').textContent); $('copyPrompt').textContent = 'Copied ✓'; }
+  catch { $('copyPrompt').textContent = 'Select the prompt below and copy'; document.querySelector('details.prompt').open = true; }
+  setTimeout(() => ($('copyPrompt').textContent = 'Copy prompt'), 2500);
+});
+
+$('pasteBtn').addEventListener('click', () => {
+  $('pasteErr').textContent = '';
+  let text = $('pasteBox').value.trim();
+  const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/);
+  if (fence) text = fence[1];
+  try {
+    const trip = JSON.parse(text);
+    if (!Array.isArray(trip.options)) throw new Error('No "options" list found.');
+    const id = location.hash.slice(1);
+    const local = T.getLocalTrip(id);
+    if (local) T.saveLocalTrip({ ...local, pasted: trip });
+    showResult(trip);
+  } catch (e) { $('pasteErr').textContent = 'That isn\'t valid trip JSON: ' + e.message; }
+});
+
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (id && /^[\w-]{3,60}$/.test(id)) showTrip(id); else showForm();
+}
+window.addEventListener('hashchange', route);
+$('newLink').addEventListener('click', (e) => { e.preventDefault(); history.pushState('', '', location.pathname); showForm(); });
+route();
+}
+</script>
+</body>
+</html>
