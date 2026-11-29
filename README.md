@@ -26,6 +26,10 @@ A static website where you enter a budget, dates and preferences. Claude researc
 - `PROMPT.md`: the full instructions and JSON format Claude follows
 - `config.js`: repo owner, name and branch (worked out automatically on GitHub Pages)
 
+## Treks
+
+Switch the form to **🥾 Trek** to plan a trek. You pick difficulty, region, days on the trail, maximum altitude, guided or self-guided, and fitness. Claude gets a trek prompt (operator batches, permits, local-guide rules, transport to the pickup point, altitude profile, gear, safety, a buffer day for bad weather) and saves a result with `"kind": "trek"`. The format is in the "Trek requests" section of `PROMPT.md`. Example: `#261224-mumbai-k7tr`.
+
 ## Setup
 
 1. Push these files to the `main` branch of this repo.

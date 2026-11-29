@@ -114,3 +114,46 @@ Also include `rejected: [{destination, reason}]`, `cheaperDates`, and `sources`.
 Add an entry to `trips/index.json`: `{ id, createdAt, title, topPick, topTotal, bookable }`. Commit message: `Trip <id>`.
 
 If you can't write to the repo, reply with the complete trip JSON in a single code block. The website has a paste box.
+
+## Trek requests
+
+A request with `"kind": "trek"` is a trek. It has the normal trip fields plus a `trek` block:
+
+```json
+"trek": { "levels": ["easy", "easy-moderate"], "region": "himalaya", "trailDays": 5, "maxAltitudeFt": 13000,
+          "guide": "guided | self | both", "fitness": "new | some | fit", "wantSnow": true, "haveGear": false }
+```
+
+Research it as for a trip (transport both ways, availability, honesty rules), plus:
+
+- **Pick treks** at or below `maxAltitudeFt`, at one of the chosen `levels`, and open on the dates (check snow closures and forest-department rules).
+- **Guided:** operator batch dates, fee incl. GST, start/end point, inclusions, seats left if shown.
+- **Self-guided:** mandatory-guide rules, permits, homestays, guide/cook/porter wages, gear and tent rental. Say honestly when it's not cheaper for the group size.
+- **Transport** should reach the operator's pickup point the evening before day 1. Add a weather buffer day after the trek when the dates allow.
+
+The result file has `"kind": "trek"`. The commit message is `Trek <id>`. Each option adds `trek`, and its `breakdown` adds `trekFee` and `gear`:
+
+```json
+{
+  "destination": "Kedarkantha, Uttarakhand",
+  "breakdown": { "travel": 6170, "stay": 2800, "trekFee": 7350, "gear": 1500, "food": 1500, "local": 800, "activities": 800 },
+  "trek": {
+    "difficulty": "easy | easy-moderate | moderate | difficult",
+    "maxAltitudeFt": 12500, "maxAltitudeM": 3810, "trailKm": 20, "trailDays": 4,
+    "startEnd": "Dehradun to Dehradun", "baseCamp": "Sankri", "snow": "Snow likely late Dec", "temps": "Nights below freezing",
+    "operator": { "name": "Operator", "batch": "2026-12-26 → 2026-12-30", "fee": 7350, "availability": "Seats not checked",
+                  "includes": "Transport, stays, meals, permits, guide", "source": "Site", "url": "https://..." },
+    "selfGuided": { "total": 14000, "vsGuided": "+₹6,650 vs guided for a solo trekker", "detail": "Why",
+                    "items": [{ "label": "Local guide, 4 days", "cost": 4000 }] },
+    "altitudeProfile": [{ "day": 2, "place": "Juda ka Talab", "altitudeFt": 9100 }],
+    "gear": ["Trekking shoes with ankle support"],
+    "safety": ["Turn back if headache + nausea (AMS) don't ease with rest"],
+    "weatherPlan": "What happens if the summit day is snowed out"
+  },
+  "itinerary": [{ "day": 3, "date": "2026-12-27", "plan": "Sankri to Juda ka Talab.", "km": 4, "altitudeFt": 9100 }]
+}
+```
+
+- `itinerary` items may add `km` and `altitudeFt` (where you sleep).
+- Only include altitudes, distances and fees you found in sources. Otherwise leave them out.
+- Index entry: add `"kind": "trek"`.

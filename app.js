@@ -77,6 +77,7 @@ const SCHEMA = `{
 }`;
 
 function buildPrompt(req, id) {
+  if (req.kind === 'trek') return buildTrekPrompt(req, id);
   const repo = `${C.owner}/${C.repo}`;
   const pick = req.destinations && req.destinations !== 'suggest'
     ? `Start from the destinations I listed (${req.destinations}). If one can't be booked, say why and suggest a bookable replacement.`
@@ -118,6 +119,46 @@ SAVE THE RESULT
 - If you can't write to the repo, reply with the complete JSON in one code block so I can paste it into the website.
 
 Finish with a 3-line summary that says whether I can book it now.`;
+}
+
+// Trek requests get their own prompt. Format: "Trek requests" in PROMPT.md.
+function buildTrekPrompt(req, id) {
+  const repo = `${C.owner}/${C.repo}`;
+  const t = req.trek || {};
+  const guide = { guided: 'guided group treks with an operator', self: 'self-guided treks with a local guide', both: 'BOTH an operator batch and a self-guided version (local guide, homestays) for each trek, so I can compare' }[t.guide] || 'guided group treks';
+  const pick = req.destinations && req.destinations !== 'suggest'
+    ? `Start from the treks I listed (${req.destinations}). If one isn't open or safe for my dates, say why and suggest a replacement.`
+    : `Choose the treks yourself: shortlist 5-6 ${(t.levels || []).join(' / ')} treks in the ${t.region} region that are open and safe on my dates, with a highest point at or below ${t.maxAltitudeFt} ft.`;
+  return `You are my trek-planning research agent. I want a trek I can BOOK RIGHT NOW: an operator batch (or local guide) on my dates, and transport both ways that fits around it.
+
+TREK REQUEST (id: ${id})
+${JSON.stringify(req, null, 2)}
+
+HOW TO RESEARCH
+1. ${pick} Check the trek is actually open in that season (snow closures, forest department rules).
+2. For each trek, plan ${guide}.
+   - Operator: Indiahikes, Trek The Himalayas, Bikat, Himalayan Hikers or similar. Record the batch dates, fee (with GST), start/end point (e.g. Dehradun to Dehradun), what's included, and seats left if shown.
+   - Self-guided: guide rules (some parks require a registered local guide), permits, homestays, guide/cook/porter wages, gear and tent rental. Be honest if self-guided is NOT cheaper for my group size.
+3. Transport from ${req.from} to the trek start and back, only in the modes I allowed (${(req.modes || []).join(', ')}). Pick trains and flights that land me at the pickup point the evening before day 1, and get me home after the last day. Check availability as for a trip (IRCTC, ConfirmTkt, ixigo, Skyscanner). Avoid long travel days where possible, and say when a long drive can't be avoided.
+4. Add a buffer day after the trek for bad weather if my dates allow.
+5. Costs per person: travel, stays before/after the trek, trek fee, gear rental (${t.haveGear ? 'I have my own gear' : 'I need to rent shoes, jacket and poles'}), food outside the trek, local transport, extras (offloading, sightseeing).
+6. Rank: bookable first, then within budget, then match to my difficulty, fitness (${t.fitness}) and snow wish (${t.wantSnow ? 'yes, I want snow' : 'snow not needed'}), then cheapest.
+7. For each option give: an altitude profile per day, total trail km, a gear checklist, safety notes (AMS, cold, turning back), and a bad-weather plan.
+8. Cheaper dates: for the top 2, check shifting the whole plan up to ${req.flexDays} day(s) earlier or later.
+9. Booking steps: an ordered checklist, scarcest first (usually the operator batch and long-distance trains).
+
+HONESTY RULES
+- Never invent batch dates, seats, fees, trains, timings or links. If you didn't see it, leave it null and mark the option "unverified".
+- priceSource = "live" only if you saw prices for these exact dates.
+
+SAVE THE RESULT
+- Repo: ${repo}, branch ${C.branch}. Read PROMPT.md first (section "Trek requests"): https://raw.githubusercontent.com/${repo}/${C.branch}/PROMPT.md
+- Create trips/${id}.json with "kind": "trek" and a "trek" block in every option.
+- Add an entry to trips/index.json: {"id": "${id}", "kind": "trek", "createdAt": "<ISO>", "title": "<Trek · from · dates>", "topPick": "<trek>", "topTotal": <number>, "bookable": "<verdict>"}
+- Commit message: "Trek ${id}".
+- If you can't write to the repo, reply with the complete JSON in one code block so I can paste it into the website.
+
+Finish with a 3-line summary: which trek, total cost, and what to book first.`;
 }
 
 const claudeUrl = (prompt) => 'https://claude.ai/new?q=' + encodeURIComponent(prompt);
@@ -187,12 +228,43 @@ function renderLeg(l) {
   </div>`;
 }
 
+// ---------- Trek blocks ----------
+const LEVEL = { easy: 'Easy', 'easy-moderate': 'Easy–moderate', moderate: 'Moderate', difficult: 'Difficult' };
+const ft = (v) => (num(v) ? Math.round(num(v)).toLocaleString('en-IN') + ' ft' : '');
+function renderTrek(k) {
+  if (!k) return '';
+  const prof = (Array.isArray(k.altitudeProfile) ? k.altitudeProfile : []).filter((p) => num(p.altitudeFt));
+  const top = Math.max(...prof.map((p) => num(p.altitudeFt)), 1);
+  const op = k.operator || null, sg = k.selfGuided || null;
+  const list = (arr) => (Array.isArray(arr) ? arr : []);
+  return `<div class="trekbox">
+    <div class="row">
+      ${k.difficulty ? `<span class="tag info">🥾 ${esc(LEVEL[k.difficulty] || k.difficulty)}</span>` : ''}
+      ${num(k.maxAltitudeFt) ? `<span class="tag info">⛰ ${ft(k.maxAltitudeFt)}${num(k.maxAltitudeM) ? ` / ${esc(k.maxAltitudeM)} m` : ''}</span>` : ''}
+      ${num(k.trailKm) ? `<span class="tag info">${esc(k.trailKm)} km</span>` : ''}
+      ${num(k.trailDays) ? `<span class="tag info">${esc(k.trailDays)} days on trail</span>` : ''}
+      ${k.snow ? `<span class="tag info">❄ ${esc(k.snow)}</span>` : ''}
+    </div>
+    ${k.startEnd || k.baseCamp ? `<div class="small">${k.startEnd ? 'Start/end: ' + esc(k.startEnd) : ''}${k.baseCamp ? ' · Base camp: ' + esc(k.baseCamp) : ''}${k.temps ? ' · ' + esc(k.temps) : ''}</div>` : ''}
+    ${op ? `<div class="legx"><div class="legtop"><span class="dir">Guided</span><b>${esc(op.name)}</b>${op.batch ? ` <span class="muted">· ${esc(op.batch)}</span>` : ''}</div>
+      <div class="row"><span class="tag ${availClass(op.availability)}">${esc(op.availability || 'Seats not checked')}</span>${num(op.fee) ? `<b>${inr(op.fee)}</b>` : ''}${safeUrl(op.url) ? link(op.url, op.source || 'Open') : ''}</div>
+      ${op.includes ? `<div class="small">Includes: ${esc(op.includes)}</div>` : ''}</div>` : ''}
+    ${sg ? `<div class="legx"><div class="legtop"><span class="dir">Self-guided</span><b>${num(sg.total) ? inr(sg.total) : ''}</b> <span class="muted">${esc(sg.vsGuided || '')}</span></div>
+      ${sg.detail ? `<div class="small">${esc(sg.detail)}</div>` : ''}
+      ${list(sg.items).length ? `<ul class="tips">${list(sg.items).map((x) => `<li>${esc(x.label)}${num(x.cost) ? ': ' + inr(x.cost) : ''}</li>`).join('')}</ul>` : ''}</div>` : ''}
+    ${prof.length ? `<details class="itin"><summary>Altitude profile</summary><div class="bd" style="margin-top:8px">${prof.map((p) => `<div class="l"><span>Day ${esc(p.day)} · ${esc(p.place)}</span><b>${ft(p.altitudeFt)}</b></div><div class="meter"><i style="width:${Math.round((num(p.altitudeFt) / top) * 100)}%"></i></div>`).join('')}</div></details>` : ''}
+    ${list(k.gear).length ? `<details class="itin"><summary>Gear checklist (${list(k.gear).length})</summary><ul class="tips">${list(k.gear).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
+    ${list(k.safety).length ? `<details class="itin"><summary>Safety</summary><ul class="tips">${list(k.safety).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
+    ${k.weatherPlan ? `<div class="small"><b>Bad-weather plan:</b> ${esc(k.weatherPlan)}</div>` : ''}
+  </div>`;
+}
+
 function renderOption(o, i, budget) {
   const total = num(o.totalPerPerson);
   const fits = typeof o.fitsBudget === 'boolean' ? o.fitsBudget : (total != null && budget ? total <= budget : null);
   const diff = total != null && budget ? budget - total : null;
   const bd = o.breakdown || {};
-  const parts = [['Travel', bd.travel], ['Stay', bd.stay], ['Food', bd.food], ['Local transport', bd.local], ['Activities', bd.activities]].filter(([, v]) => num(v));
+  const parts = [['Travel', bd.travel], ['Stay', bd.stay], ['Trek fee', bd.trekFee], ['Gear rental', bd.gear], ['Food', bd.food], ['Local transport', bd.local], ['Activities', bd.activities]].filter(([, v]) => num(v));
   const maxPart = Math.max(...parts.map(([, v]) => num(v)), 1);
   const itin = Array.isArray(o.itinerary) ? o.itinerary : [];
   const tips = Array.isArray(o.tips) ? o.tips : [];
@@ -214,6 +286,7 @@ function renderOption(o, i, budget) {
     </div>
     <div class="perf" aria-hidden="true"></div>
     <div class="body">
+      ${renderTrek(o.trek)}
       ${legs.length ? `<div class="legs">${legs.map(renderLeg).join('')}</div>`
         : (t.detail || t.price ? `<div class="leg"><strong>${esc((t.mode || 'Travel').replace(/^./, (c) => c.toUpperCase()))}:</strong> ${esc(t.detail)} ${t.price ? '· ' + inr(t.price) : ''} ${t.source ? '· ' + link(t.url, t.source) : ''} <span class="tag bad">No availability info</span></div>` : '')}
       ${s.name || s.total ? `<div class="legx">
@@ -229,7 +302,7 @@ function renderOption(o, i, budget) {
       ${steps.length ? `<div class="steps-box"><b>Booking checklist</b><ol>${steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}
       ${parts.length ? `<details class="itin"><summary>Cost breakdown</summary><div class="bd" style="margin-top:8px">${parts.map(([k, v]) => `<div class="l"><span>${k}</span><b>${inr(v)}</b></div><div class="meter"><i style="width:${Math.round((num(v) / maxPart) * 100)}%"></i></div>`).join('')}</div></details>` : ''}
       ${o.why ? `<p class="why">${esc(o.why)}</p>` : ''}
-      ${itin.length ? `<details class="itin" ${i === 0 ? 'open' : ''}><summary>Day-by-day plan</summary><ol>${itin.map((d) => `<li><span>Day ${esc(d.day)}</span><div>${esc(d.plan)}</div></li>`).join('')}</ol></details>` : ''}
+      ${itin.length ? `<details class="itin" ${i === 0 ? 'open' : ''}><summary>Day-by-day plan</summary><ol>${itin.map((d) => `<li><span>Day ${esc(d.day)}${d.date ? '<br><small>' + fmtDate(d.date) + '</small>' : ''}</span><div>${esc(d.plan)}${num(d.altitudeFt) || num(d.km) ? `<div class="small">${num(d.km) ? esc(d.km) + ' km' : ''}${num(d.km) && num(d.altitudeFt) ? ' · ' : ''}${num(d.altitudeFt) ? 'sleep at ' + ft(d.altitudeFt) : ''}</div>` : ''}</div></li>`).join('')}</ol></details>` : ''}
       ${tips.length ? `<ul class="tips">${tips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     </div>
   </article>`;
@@ -252,6 +325,7 @@ function renderTrip(trip, el) {
         <span class="tag ${live ? 'good' : 'warn'}">${live ? 'Live prices' : 'Estimated prices'}</span>
         ${trip.checkedAt ? `<span class="tag info">Checked ${esc(ago(trip.checkedAt))}</span>` : ''}
         ${budget ? `<span class="tag info">Budget ${inr(budget)} pp</span>` : ''}
+        ${trip.kind === 'trek' ? '<span class="tag info">🥾 Trek plan</span>' : ''}
       </div>
       <h2>${esc(req.from || '')}${req.depart ? ` · ${fmtDate(req.depart)} → ${fmtDate(req.return)}` : ''}</h2>
       ${trip.summary ? `<p>${esc(trip.summary)}</p>` : ''}

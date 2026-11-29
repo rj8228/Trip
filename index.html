@@ -23,8 +23,40 @@
 <main>
   <!-- FORM VIEW -->
   <form id="form" class="panel" novalidate>
-    <h2>Where can my budget take me?</h2>
+    <div class="field"><label class="f">What are you planning?</label>
+      <div class="chips" id="kind">
+        <label class="chip"><input type="radio" name="kind" value="trip" checked /><span>Trip</span></label>
+        <label class="chip"><input type="radio" name="kind" value="trek" /><span>🥾 Trek</span></label>
+      </div></div>
+    <h2 id="formTitle">Where can my budget take me?</h2>
     <p class="hint">Claude checks real seat and room availability for your dates and only suggests trips you can book. For the most accurate result, open the Claude chat on a computer with Claude in Chrome.</p>
+
+    <!-- TREK-ONLY FIELDS -->
+    <div id="trekFields" class="hidden">
+      <div class="field"><label class="f">Difficulty</label>
+        <div class="chips" id="trekLevels">
+          <label class="chip"><input type="checkbox" value="easy" checked /><span>Easy</span></label>
+          <label class="chip"><input type="checkbox" value="easy-moderate" checked /><span>Easy–moderate</span></label>
+          <label class="chip"><input type="checkbox" value="moderate" /><span>Moderate</span></label>
+        </div></div>
+      <div class="grid">
+        <div><label class="f" for="trekRegion">Region</label>
+          <select id="trekRegion"><option value="himalaya">Himalaya (Uttarakhand, Himachal…)</option><option value="sahyadri">Sahyadri / Western Ghats</option><option value="any">Any</option></select></div>
+        <div><label class="f" for="trekDays">Days on the trail</label>
+          <select id="trekDays"><option value="2">1–2 (weekend)</option><option value="4">3–4</option><option value="5" selected>5–6</option><option value="8">7+</option></select></div>
+        <div><label class="f" for="maxAlt">Highest point I'm OK with</label>
+          <select id="maxAlt"><option value="6000">Up to 6,000 ft</option><option value="10000">Up to 10,000 ft</option><option value="13000" selected>Up to 13,000 ft</option><option value="15000">Up to 15,000 ft</option></select></div>
+        <div><label class="f" for="guide">Guide</label>
+          <select id="guide"><option value="guided">Guided group (operator)</option><option value="self">Self-guided / local guide</option><option value="both" selected>Compare both</option></select></div>
+        <div><label class="f" for="fitness">My fitness</label>
+          <select id="fitness"><option value="new">First trek</option><option value="some" selected>Walk / jog sometimes</option><option value="fit">Fit, done treks before</option></select></div>
+      </div>
+      <div class="field"><div class="chips">
+        <label class="chip"><input type="checkbox" id="wantSnow" checked /><span>I want snow</span></label>
+        <label class="chip"><input type="checkbox" id="haveGear" /><span>I have my own trek gear</span></label>
+      </div></div>
+    </div>
+
     <div class="grid">
       <div><label class="f" for="from">Starting city</label><input id="from" value="Mumbai" autocomplete="off" /></div>
       <div><label class="f" for="budget">Budget per person (₹)</label><input id="budget" type="number" inputmode="numeric" value="30000" step="1000" min="2000" /></div>
@@ -37,7 +69,7 @@
         <select id="stay"><option value="hostel">Hostels (Zostel, Hosteller…)</option><option value="budget">Budget hotels</option><option value="mid">Mid-range hotels</option><option value="luxury">5-star</option></select></div>
     </div>
 
-    <div class="field"><label class="f">Trip style</label>
+    <div class="field" id="stylesField"><label class="f">Trip style</label>
       <div class="chips" id="styles">
         <label class="chip"><input type="checkbox" value="relaxing" checked /><span>Relaxing</span></label>
         <label class="chip"><input type="checkbox" value="adventure" checked /><span>A bit of adventure</span></label>
@@ -120,14 +152,37 @@ function readForm() {
     destinations: $('dests').value.trim() || 'suggest',
     requireConfirmed: $('requireConfirmed').checked,
     notes: $('notes').value.trim(),
+    ...(kind() === 'trek' ? { kind: 'trek', trek: {
+      levels: checked('trekLevels'),
+      region: $('trekRegion').value,
+      trailDays: Number($('trekDays').value),
+      maxAltitudeFt: Number($('maxAlt').value),
+      guide: $('guide').value,
+      fitness: $('fitness').value,
+      wantSnow: $('wantSnow').checked,
+      haveGear: $('haveGear').checked,
+    } } : {}),
   };
 }
+
+// Trip / Trek switch: trek mode shows the trek fields and hides trip styles.
+function kind() { return document.querySelector('#kind input:checked')?.value || 'trip'; }
+function applyKind() {
+  const trek = kind() === 'trek';
+  $('trekFields').classList.toggle('hidden', !trek);
+  $('stylesField').classList.toggle('hidden', trek);
+  $('formTitle').textContent = trek ? 'Which trek fits my dates and budget?' : 'Where can my budget take me?';
+  $('dests').placeholder = trek ? 'e.g. Kedarkantha, Dayara Bugyal (or leave empty)' : 'Leave empty and Claude picks the best bookable places';
+}
+document.querySelectorAll('#kind input').forEach((i) => i.addEventListener('change', applyKind));
+applyKind();
 
 function validate(r) {
   if (!r.from) return 'Add a starting city.';
   if (!r.budgetPerPerson || r.budgetPerPerson < 2000) return 'Add a budget per person.';
   if (!r.depart || !r.return || r.return <= r.depart) return 'Pick dates (coming back after leaving).';
   if (!r.modes.length) return 'Pick at least one way to travel.';
+  if (r.kind === 'trek' && !r.trek.levels.length) return 'Pick at least one trek difficulty.';
   return '';
 }
 
@@ -139,7 +194,7 @@ $('form').addEventListener('submit', (e) => {
   if (err) return;
   const id = T.makeTripId(req);
   const prompt = T.buildPrompt(req, id);
-  T.saveLocalTrip({ id, createdAt: new Date().toISOString(), title: `${req.from} · ${T.fmtDate(req.depart)} → ${T.fmtDate(req.return)} · ₹${req.budgetPerPerson.toLocaleString('en-IN')}`, prompt, request: req });
+  T.saveLocalTrip({ id, createdAt: new Date().toISOString(), title: `${req.kind === 'trek' ? '🥾 Trek · ' : ''}${req.from} · ${T.fmtDate(req.depart)} → ${T.fmtDate(req.return)} · ₹${req.budgetPerPerson.toLocaleString('en-IN')}`, prompt, request: req });
   location.hash = id;
 });
 

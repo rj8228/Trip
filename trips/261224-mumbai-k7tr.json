@@ -1,0 +1,911 @@
+{
+  "id": "261224-mumbai-k7tr",
+  "kind": "trek",
+  "status": "done",
+  "createdAt": "2026-11-29T15:45:00+05:30",
+  "checkedAt": "2026-11-29T15:45:00+05:30",
+  "priceSource": "estimate",
+  "availabilityChecked": false,
+  "request": {
+    "from": "Mumbai",
+    "budgetPerPerson": 30000,
+    "depart": "2026-12-24",
+    "return": "2027-01-02",
+    "flexDays": 2,
+    "travellers": 1,
+    "styles": [],
+    "modes": [
+      "flight",
+      "train",
+      "bus"
+    ],
+    "stay": "hostel",
+    "destinations": "suggest",
+    "requireConfirmed": true,
+    "notes": "Beginner or medium Himalayan snow trek over late Dec–New Year. Compare guided and self-guided. No budget given, so ₹30k assumed.",
+    "kind": "trek",
+    "trek": {
+      "levels": [
+        "easy",
+        "easy-moderate",
+        "moderate"
+      ],
+      "region": "himalaya",
+      "trailDays": 5,
+      "maxAltitudeFt": 13000,
+      "guide": "both",
+      "fitness": "some",
+      "wantSnow": true,
+      "haveGear": false
+    }
+  },
+  "summary": "Availability not checked: run this from a computer with Claude in Chrome. Top pick is Kedarkantha with a guided group (about ₹20.8k all-in from Mumbai by train, 24 Dec–2 Jan), the classic beginner snow summit at 12,500 ft. Dayara Bugyal is the gentlest alternative at about ₹26.5k. Going self-guided costs a solo trekker more, not less, because a local guide is mandatory on Kedarkantha and you'd pay for the cook, tents and food alone.",
+  "options": [
+    {
+      "destination": "Kedarkantha, Uttarakhand",
+      "depart": "2026-12-24",
+      "return": "2027-01-02",
+      "nights": 9,
+      "bookable": "unverified",
+      "bookableReason": "Train seats and operator batch seats weren't checked live. Fares and fees come from published pages.",
+      "totalPerPerson": 20820,
+      "fitsBudget": true,
+      "breakdown": {
+        "travel": 6170,
+        "stay": 2700,
+        "trekFee": 7350,
+        "gear": 1500,
+        "food": 1500,
+        "local": 800,
+        "activities": 800
+      },
+      "trek": {
+        "difficulty": "easy-moderate",
+        "maxAltitudeFt": 12500,
+        "maxAltitudeM": 3810,
+        "trailKm": 20,
+        "trailDays": 4,
+        "startEnd": "Dehradun to Dehradun (about 200 km, 7–8 h drive to Sankri)",
+        "baseCamp": "Sankri",
+        "snow": "Deep snow likely from late Dec",
+        "temps": "Juda ka Talab often freezes; nights below 0°C",
+        "operator": {
+          "name": "Himalayan Hikers, Kedarkantha 5D/4N",
+          "batch": "2026-12-26 → 2026-12-30 (pick any fixed departure)",
+          "fee": 7350,
+          "availability": "Seats not checked",
+          "includes": "Dehradun–Sankri–Dehradun transport, stays, meals, guide. ₹7,000 + 5% GST. Other operators charge about ₹6,500–12,000",
+          "source": "Himalayan Hikers",
+          "url": "https://himalayanhikers.in/kedarkantha-trek"
+        },
+        "selfGuided": {
+          "total": 14250,
+          "vsGuided": "about ₹6,900 more than guided for a solo trekker",
+          "detail": "A registered local guide is mandatory, because forest permits for Govind Pashu Vihar are issued only with one. Solo, you also pay for a cook, tents and food alone. Self-guided only works out cheaper for a group of 4 or more sharing these costs.",
+          "items": [
+            {
+              "label": "Local guide, 4 days (₹1,000/day)",
+              "cost": 4000
+            },
+            {
+              "label": "Cook, 4 days (₹1,000/day)",
+              "cost": 4000
+            },
+            {
+              "label": "Tent, sleeping bag, kitchen gear and food rations (estimate)",
+              "cost": 3500
+            },
+            {
+              "label": "Sankri homestay, 2 nights (estimate)",
+              "cost": 1600
+            },
+            {
+              "label": "Bus Dehradun–Sankri and back (only 2 morning buses, estimate)",
+              "cost": 1000
+            },
+            {
+              "label": "Forest permit (Indian national)",
+              "cost": 150
+            }
+          ]
+        },
+        "altitudeProfile": [
+          {
+            "day": 2,
+            "place": "Juda ka Talab",
+            "altitudeFt": 9100
+          },
+          {
+            "day": 3,
+            "place": "Kedarkantha base camp",
+            "altitudeFt": 11250
+          },
+          {
+            "day": 4,
+            "place": "Kedarkantha summit",
+            "altitudeFt": 12500
+          }
+        ],
+        "gear": [
+          "Trekking shoes with ankle support and good grip (rent at the base village if you don't own them)",
+          "Thermal top and bottom, 2 fleece/wool layers, and a padded or down jacket",
+          "Waterproof outer gloves, woollen inner gloves, woollen cap and buff/balaclava",
+          "UV sunglasses (snow glare) and SPF 50 sunscreen",
+          "Headlamp with spare batteries for the pre-dawn summit start",
+          "Trekking pole(s); microspikes and gaiters (many operators provide these)",
+          "2 × 1 L water bottles, a small daypack (20–30 L) and a 50–60 L backpack",
+          "Personal medicines, ORS and blister plasters"
+        ],
+        "safety": [
+          "Altitude sickness: a headache with nausea or dizziness that doesn't ease after rest means stop climbing and tell the trek leader.",
+          "Nights in late December go well below freezing. Sleep in dry thermals and keep your water bottle inside the sleeping bag.",
+          "On summit day the guide decides whether to turn back in bad weather. Go with that call.",
+          "Start a fitness routine now: 30–40 minutes of brisk walking, jogging or stair climbing, 5 days a week, until you leave.",
+          "Sankri has no ATMs or banks. Bring enough cash from Dehradun."
+        ],
+        "weatherPlan": "31 Dec is a free buffer day. If summit day is snowed out, the operator usually waits a day at base camp or turns back below the summit, and you still reach Dehradun in time for the 1 Jan train."
+      },
+      "legs": [
+        {
+          "direction": "outbound",
+          "mode": "train",
+          "name": "12951 Mumbai Rajdhani (Tejas)",
+          "from": "Mumbai Central (MMCT)",
+          "to": "New Delhi (NDLS)",
+          "departAt": "2026-12-24T17:00",
+          "arriveAt": "2026-12-25T08:32",
+          "class": "3A",
+          "quota": "GN",
+          "availability": null,
+          "confirmChance": null,
+          "fare": 2345,
+          "checkedOn": "india.com published fare (not live; Rajdhani has dynamic pricing)",
+          "checkedAt": "2026-11-29T15:45:00+05:30",
+          "bookUrl": "https://www.ixigo.com/trains/12951",
+          "alternatives": [
+            {
+              "name": "Fly BOM→DED direct (~2h15m)",
+              "class": "Economy",
+              "departAt": "",
+              "availability": "",
+              "fare": 11273
+            }
+          ]
+        },
+        {
+          "direction": "outbound",
+          "mode": "train",
+          "name": "12055 Dehradun Jan Shatabdi",
+          "from": "New Delhi (NDLS)",
+          "to": "Dehradun (DDN)",
+          "departAt": "2026-12-25T15:20",
+          "arriveAt": "2026-12-25T21:05",
+          "class": "CC",
+          "quota": "GN",
+          "availability": null,
+          "confirmChance": null,
+          "fare": 740,
+          "checkedOn": "Estimate (Shatabdi CC fare; Jan Shatabdi is usually cheaper)",
+          "checkedAt": "2026-11-29T15:45:00+05:30",
+          "bookUrl": "https://www.ixigo.com/trains/12055",
+          "alternatives": []
+        },
+        {
+          "direction": "return",
+          "mode": "train",
+          "name": "12056 Dehradun–New Delhi Jan Shatabdi",
+          "from": "Dehradun (DDN)",
+          "to": "New Delhi (NDLS)",
+          "departAt": "2027-01-01T05:00",
+          "arriveAt": "2027-01-01T11:05",
+          "class": "CC",
+          "quota": "GN",
+          "availability": null,
+          "confirmChance": null,
+          "fare": 740,
+          "checkedOn": "Estimate",
+          "checkedAt": "2026-11-29T15:45:00+05:30",
+          "bookUrl": "https://www.ixigo.com/trains/12056",
+          "alternatives": [
+            {
+              "name": "12018 Dehradun Shatabdi 16:55 → NDLS 22:50 (then Rajdhani next day)",
+              "class": "CC",
+              "departAt": "16:55",
+              "availability": "",
+              "fare": 740
+            }
+          ]
+        },
+        {
+          "direction": "return",
+          "mode": "train",
+          "name": "12952 Mumbai Rajdhani (Tejas)",
+          "from": "New Delhi (NDLS)",
+          "to": "Mumbai Central (MMCT)",
+          "departAt": "2027-01-01T16:55",
+          "arriveAt": "2027-01-02T08:35",
+          "class": "3A",
+          "quota": "GN",
+          "availability": null,
+          "confirmChance": null,
+          "fare": 2345,
+          "checkedOn": "india.com published fare (not live; dynamic pricing)",
+          "checkedAt": "2026-11-29T15:45:00+05:30",
+          "bookUrl": "https://www.ixigo.com/trains/12951",
+          "alternatives": []
+        }
+      ],
+      "stay": {
+        "name": "Budget hostel or homestay near Dehradun station (not picked yet)",
+        "detail": "3 nights: 25, 30 and 31 Dec",
+        "available": null,
+        "pricePerNight": 900,
+        "total": 2700,
+        "cancellation": null,
+        "checkedOn": "Estimate",
+        "checkedAt": "2026-11-29T15:45:00+05:30",
+        "bookUrl": null
+      },
+      "bookingSteps": [
+        "Book the Kedarkantha batch for 26–30 Dec now. Christmas–New Year batches fill up first, and operators usually take a 20–30% deposit.",
+        "Book 12951 Mumbai Rajdhani, 24 Dec, 3A, on IRCTC (published fare about ₹2,345, but dynamic pricing pushes it up as seats fill).",
+        "Book 12055 Jan Shatabdi, New Delhi → Dehradun, 25 Dec, CC.",
+        "Book 12056 Jan Shatabdi, Dehradun → New Delhi, 1 Jan 05:00, CC, and 12952 Rajdhani, 1 Jan 16:55, 3A. New Year return seats go fast.",
+        "Book a Dehradun hostel for 25, 30 and 31 Dec, with free cancellation.",
+        "Rent shoes, jacket and poles (ask the operator what it provides) and start training."
+      ],
+      "why": "The classic first snow trek: a real summit at 12,500 ft, the frozen Juda ka Talab lake, and the cheapest guided fee. It only runs in winter from mid-Dec to early Jan, so your dates fit.",
+      "itinerary": [
+        {
+          "day": 1,
+          "date": "2026-12-24",
+          "plan": "Evening Rajdhani from Mumbai Central at 17:00. Dinner is included in the fare."
+        },
+        {
+          "day": 2,
+          "date": "2026-12-25",
+          "plan": "Reach New Delhi at 08:32. Spend a slow Christmas morning in central Delhi, then take the 15:20 Jan Shatabdi to Dehradun (arrives 21:05) and check into the hostel."
+        },
+        {
+          "day": 3,
+          "date": "2026-12-26",
+          "plan": "Operator pickup in Dehradun and the scenic 7–8 h drive along the Tons river to Sankri. Briefing and gear check in the evening."
+        },
+        {
+          "day": 4,
+          "date": "2026-12-27",
+          "plan": "Trek through pine and oak forest to Juda ka Talab and camp beside the (likely frozen) lake.",
+          "altitudeFt": 9100
+        },
+        {
+          "day": 5,
+          "date": "2026-12-28",
+          "plan": "Short climb to Kedarkantha base camp (about 2.5 km, 3–4 h). Rest, then early dinner and bed.",
+          "km": 2.5,
+          "altitudeFt": 11250
+        },
+        {
+          "day": 6,
+          "date": "2026-12-29",
+          "plan": "Pre-dawn start for sunrise at the 12,500 ft summit, then a long descent to the lower camp."
+        },
+        {
+          "day": 7,
+          "date": "2026-12-30",
+          "plan": "Walk down to Sankri and drive back to Dehradun, arriving in the evening."
+        },
+        {
+          "day": 8,
+          "date": "2026-12-31",
+          "plan": "Buffer and rest day. Optional half day in Mussoorie, then a quiet New Year's Eve. Sleep early."
+        },
+        {
+          "day": 9,
+          "date": "2027-01-01",
+          "plan": "05:00 Jan Shatabdi to New Delhi (arrives 11:05). Lunch near the station, then the 16:55 Rajdhani home."
+        },
+        {
+          "day": 10,
+          "date": "2027-01-02",
+          "plan": "Arrive at Mumbai Central at 08:35."
+        }
+      ],
+      "tips": [
+        "Flying BOM↔Dehradun saves about a day each way, but one-way fares run about ₹8,300–11,300 on HappyFares data, adding roughly ₹16k to the trip.",
+        "Backpack offloading costs about ₹400/day if you'd rather not carry your pack.",
+        "Book the trek with a refund or date-change option, since winter weather can cancel batches."
+      ]
+    },
+    {
+      "destination": "Dayara Bugyal, Uttarakhand",
+      "depart": "2026-12-24",
+      "return": "2027-01-02",
+      "nights": 9,
+      "bookable": "unverified",
+      "bookableReason": "Train seats and batch seats weren't checked live.",
+      "totalPerPerson": 26495,
+      "fitsBudget": true,
+      "breakdown": {
+        "travel": 6170,
+        "stay": 2700,
+        "trekFee": 11025,
+        "gear": 1500,
+        "food": 1500,
+        "local": 2800,
+        "activities": 800
+      },
+      "trek": {
+        "difficulty": "easy",
+        "maxAltitudeFt": 11950,
+        "trailKm": 21,
+        "trailDays": 5,
+        "startEnd": "Raithal to Raithal (add-on shared Sumo from Dehradun)",
+        "baseCamp": "Raithal",
+        "snow": "Snow usually from late Dec",
+        "temps": "Nights down to about −5°C",
+        "operator": {
+          "name": "Bikat Adventures, Dayara Bugyal 5 days",
+          "batch": "Late-Dec batch (dates not checked)",
+          "fee": 11025,
+          "availability": "Seats not checked",
+          "includes": "Trek from Raithal to Raithal, max group of 15. ₹10,500 + 5% GST. Dehradun transfers are extra",
+          "source": "Bikat Adventures",
+          "url": "https://www.bikatadventures.com/Home/Events/Dayara-Bugyal-Trek"
+        },
+        "selfGuided": {
+          "total": 14100,
+          "vsGuided": "about ₹3,000 more than guided for a solo trekker",
+          "detail": "No mandatory-guide rule turned up for Dayara (unlike Kedarkantha), but hire a local guide in snow anyway. Solo, the tent, cook and food costs aren't shared.",
+          "items": [
+            {
+              "label": "Local guide, 4 days (estimate)",
+              "cost": 4000
+            },
+            {
+              "label": "Cook, tent and food (estimate)",
+              "cost": 7500
+            },
+            {
+              "label": "Homestay, 2 nights (estimate)",
+              "cost": 1600
+            },
+            {
+              "label": "Shared jeep Dehradun–Raithal and back (estimate)",
+              "cost": 1000
+            }
+          ]
+        },
+        "altitudeProfile": [
+          {
+            "day": 3,
+            "place": "Dayara meadow (above Chilapada)",
+            "altitudeFt": 10500
+          },
+          {
+            "day": 4,
+            "place": "Dayara Top",
+            "altitudeFt": 11950
+          }
+        ],
+        "gear": [
+          "Trekking shoes with ankle support and good grip (rent at the base village if you don't own them)",
+          "Thermal top and bottom, 2 fleece/wool layers, and a padded or down jacket",
+          "Waterproof outer gloves, woollen inner gloves, woollen cap and buff/balaclava",
+          "UV sunglasses (snow glare) and SPF 50 sunscreen",
+          "Headlamp with spare batteries for the pre-dawn summit start",
+          "Trekking pole(s); microspikes and gaiters (many operators provide these)",
+          "2 × 1 L water bottles, a small daypack (20–30 L) and a 50–60 L backpack",
+          "Personal medicines, ORS and blister plasters"
+        ],
+        "safety": [
+          "Altitude sickness: a headache with nausea or dizziness that doesn't ease after rest means stop climbing and tell the trek leader.",
+          "Nights in late December go well below freezing. Sleep in dry thermals and keep your water bottle inside the sleeping bag.",
+          "On summit day the guide decides whether to turn back in bad weather. Go with that call.",
+          "Start a fitness routine now: 30–40 minutes of brisk walking, jogging or stair climbing, 5 days a week, until you leave."
+        ],
+        "weatherPlan": "The meadow is open and exposed. In a whiteout the group stays at the forest campsite, and 31 Dec is free as a buffer day."
+      },
+      "legs": [
+        {
+          "direction": "outbound",
+          "mode": "train",
+          "name": "12951 Mumbai Rajdhani (Tejas)",
+          "from": "Mumbai Central (MMCT)",
+          "to": "New Delhi (NDLS)",
+          "departAt": "2026-12-24T17:00",
+          "arriveAt": "2026-12-25T08:32",
+          "class": "3A",
+          "quota": "GN",
+          "availability": null,
+          "confirmChance": null,
+          "fare": 2345,
+          "checkedOn": "india.com published fare (not live; Rajdhani has dynamic pricing)",
+          "checkedAt": "2026-11-29T15:45:00+05:30",
+          "bookUrl": "https://www.ixigo.com/trains/12951",
+          "alternatives": [
+            {
+              "name": "Fly BOM→DED direct (~2h15m)",
+              "class": "Economy",
+              "departAt": "",
+              "availability": "",
+              "fare": 11273
+            }
+          ]
+        },
+        {
+          "direction": "outbound",
+          "mode": "train",
+          "name": "12055 Dehradun Jan Shatabdi",
+          "from": "New Delhi (NDLS)",
+          "to": "Dehradun (DDN)",
+          "departAt": "2026-12-25T15:20",
+          "arriveAt": "2026-12-25T21:05",
+          "class": "CC",
+          "quota": "GN",
+          "availability": null,
+          "confirmChance": null,
+          "fare": 740,
+          "checkedOn": "Estimate (Shatabdi CC fare; Jan Shatabdi is usually cheaper)",
+          "checkedAt": "2026-11-29T15:45:00+05:30",
+          "bookUrl": "https://www.ixigo.com/trains/12055",
+          "alternatives": []
+        },
+        {
+          "direction": "return",
+          "mode": "train",
+          "name": "12056 Dehradun–New Delhi Jan Shatabdi",
+          "from": "Dehradun (DDN)",
+          "to": "New Delhi (NDLS)",
+          "departAt": "2027-01-01T05:00",
+          "arriveAt": "2027-01-01T11:05",
+          "class": "CC",
+          "quota": "GN",
+          "availability": null,
+          "confirmChance": null,
+          "fare": 740,
+          "checkedOn": "Estimate",
+          "checkedAt": "2026-11-29T15:45:00+05:30",
+          "bookUrl": "https://www.ixigo.com/trains/12056",
+          "alternatives": [
+            {
+              "name": "12018 Dehradun Shatabdi 16:55 → NDLS 22:50 (then Rajdhani next day)",
+              "class": "CC",
+              "departAt": "16:55",
+              "availability": "",
+              "fare": 740
+            }
+          ]
+        },
+        {
+          "direction": "return",
+          "mode": "train",
+          "name": "12952 Mumbai Rajdhani (Tejas)",
+          "from": "New Delhi (NDLS)",
+          "to": "Mumbai Central (MMCT)",
+          "departAt": "2027-01-01T16:55",
+          "arriveAt": "2027-01-02T08:35",
+          "class": "3A",
+          "quota": "GN",
+          "availability": null,
+          "confirmChance": null,
+          "fare": 2345,
+          "checkedOn": "india.com published fare (not live; dynamic pricing)",
+          "checkedAt": "2026-11-29T15:45:00+05:30",
+          "bookUrl": "https://www.ixigo.com/trains/12951",
+          "alternatives": []
+        }
+      ],
+      "stay": {
+        "name": "Budget hostel or homestay near Dehradun station (not picked yet)",
+        "detail": "3 nights: 25, 30 and 31 Dec",
+        "available": null,
+        "pricePerNight": 900,
+        "total": 2700,
+        "cancellation": null,
+        "checkedOn": "Estimate",
+        "checkedAt": "2026-11-29T15:45:00+05:30",
+        "bookUrl": null
+      },
+      "bookingSteps": [
+        "Confirm a Bikat (or other) Dayara batch starting 26 Dec and add the Dehradun–Raithal shared transfer.",
+        "Book the same trains as the Kedarkantha plan: 12951 on 24 Dec, 12055 on 25 Dec, then 12056 and 12952 on 1 Jan.",
+        "Book a Dehradun hostel for 25, 30 and 31 Dec."
+      ],
+      "why": "The gentlest snow trek: wide snowy meadows with Bandarpoonch views, and quieter than Kedarkantha. It's the safest pick for a first trek, but about ₹5.7k more.",
+      "itinerary": [
+        {
+          "day": 1,
+          "date": "2026-12-24",
+          "plan": "17:00 Rajdhani from Mumbai Central."
+        },
+        {
+          "day": 2,
+          "date": "2026-12-25",
+          "plan": "New Delhi 08:32, then the 15:20 Jan Shatabdi to Dehradun (arrives 21:05)."
+        },
+        {
+          "day": 3,
+          "date": "2026-12-26",
+          "plan": "Shared transfer from Dehradun to Raithal village and a gear check. Check the operator's exact day plan."
+        },
+        {
+          "day": 4,
+          "date": "2026-12-27",
+          "plan": "Forest trail up to the Gui campsite."
+        },
+        {
+          "day": 5,
+          "date": "2026-12-28",
+          "plan": "Climb out of the trees onto the snowy Dayara meadow and camp.",
+          "altitudeFt": 10500
+        },
+        {
+          "day": 6,
+          "date": "2026-12-29",
+          "plan": "Morning walk to Dayara Top (11,950 ft) for the Bandarpoonch and Black Peak views, then back down to camp."
+        },
+        {
+          "day": 7,
+          "date": "2026-12-30",
+          "plan": "Descend to Raithal and drive back to Dehradun."
+        },
+        {
+          "day": 8,
+          "date": "2026-12-31",
+          "plan": "Buffer and rest day in Dehradun or Mussoorie."
+        },
+        {
+          "day": 9,
+          "date": "2027-01-01",
+          "plan": "05:00 Jan Shatabdi to Delhi, then the 16:55 Rajdhani home."
+        },
+        {
+          "day": 10,
+          "date": "2027-01-02",
+          "plan": "Arrive at Mumbai Central at 08:35."
+        }
+      ],
+      "tips": [
+        "Pick this over Kedarkantha if it's your very first trek or you'd rather skip a steep summit push."
+      ]
+    },
+    {
+      "destination": "Brahmatal, Uttarakhand",
+      "depart": "2026-12-24",
+      "return": "2027-01-02",
+      "nights": 9,
+      "bookable": "unverified",
+      "bookableReason": "Not checked live. There's also no weather buffer day, because the drives are long.",
+      "totalPerPerson": 20220,
+      "fitsBudget": true,
+      "breakdown": {
+        "travel": 6170,
+        "stay": 2700,
+        "trekFee": 7350,
+        "gear": 1500,
+        "food": 1500,
+        "local": 1000,
+        "activities": 0
+      },
+      "trek": {
+        "difficulty": "easy-moderate",
+        "maxAltitudeFt": 12250,
+        "maxAltitudeM": 3734,
+        "trailKm": 24,
+        "trailDays": 4,
+        "startEnd": "Rishikesh to Rishikesh (about 250 km, 10 h drive each way to Lohajung)",
+        "baseCamp": "Lohajung (7,600 ft)",
+        "snow": "Frozen lakes and snow in Dec–Jan",
+        "operator": {
+          "name": "Himalayan Hikers, Brahmatal 6D/5N",
+          "batch": "2026-12-26 → 2026-12-31 (dates not checked)",
+          "fee": 7350,
+          "availability": "Seats not checked",
+          "includes": "Package from Dehradun/Rishikesh and back. ₹7,000 + 5% GST",
+          "source": "Himalayan Hikers",
+          "url": "https://himalayanhikers.in/brahmatal-trek"
+        },
+        "altitudeProfile": [
+          {
+            "day": 1,
+            "place": "Lohajung",
+            "altitudeFt": 7600
+          },
+          {
+            "day": 2,
+            "place": "Bekaltal",
+            "altitudeFt": 9950
+          },
+          {
+            "day": 3,
+            "place": "Brahmatal lake",
+            "altitudeFt": 11150
+          },
+          {
+            "day": 4,
+            "place": "Brahmatal Top",
+            "altitudeFt": 12250
+          }
+        ],
+        "gear": [
+          "Trekking shoes with ankle support and good grip (rent at the base village if you don't own them)",
+          "Thermal top and bottom, 2 fleece/wool layers, and a padded or down jacket",
+          "Waterproof outer gloves, woollen inner gloves, woollen cap and buff/balaclava",
+          "UV sunglasses (snow glare) and SPF 50 sunscreen",
+          "Headlamp with spare batteries for the pre-dawn summit start",
+          "Trekking pole(s); microspikes and gaiters (many operators provide these)",
+          "2 × 1 L water bottles, a small daypack (20–30 L) and a 50–60 L backpack",
+          "Personal medicines, ORS and blister plasters"
+        ],
+        "safety": [
+          "Altitude sickness: a headache with nausea or dizziness that doesn't ease after rest means stop climbing and tell the trek leader.",
+          "Nights in late December go well below freezing. Sleep in dry thermals and keep your water bottle inside the sleeping bag.",
+          "On summit day the guide decides whether to turn back in bad weather. Go with that call.",
+          "Start a fitness routine now: 30–40 minutes of brisk walking, jogging or stair climbing, 5 days a week, until you leave."
+        ],
+        "weatherPlan": "No spare day: the trek ends on 31 Dec evening in Rishikesh and the train leaves at 05:00 on 1 Jan. A weather delay would mean changing the return trains."
+      },
+      "legs": [
+        {
+          "direction": "outbound",
+          "mode": "train",
+          "name": "12951 Mumbai Rajdhani (Tejas)",
+          "from": "Mumbai Central (MMCT)",
+          "to": "New Delhi (NDLS)",
+          "departAt": "2026-12-24T17:00",
+          "arriveAt": "2026-12-25T08:32",
+          "class": "3A",
+          "quota": "GN",
+          "availability": null,
+          "confirmChance": null,
+          "fare": 2345,
+          "checkedOn": "india.com published fare (not live; Rajdhani has dynamic pricing)",
+          "checkedAt": "2026-11-29T15:45:00+05:30",
+          "bookUrl": "https://www.ixigo.com/trains/12951",
+          "alternatives": [
+            {
+              "name": "Fly BOM→DED direct (~2h15m)",
+              "class": "Economy",
+              "departAt": "",
+              "availability": "",
+              "fare": 11273
+            }
+          ]
+        },
+        {
+          "direction": "outbound",
+          "mode": "train",
+          "name": "12055 Dehradun Jan Shatabdi",
+          "from": "New Delhi (NDLS)",
+          "to": "Dehradun (DDN)",
+          "departAt": "2026-12-25T15:20",
+          "arriveAt": "2026-12-25T21:05",
+          "class": "CC",
+          "quota": "GN",
+          "availability": null,
+          "confirmChance": null,
+          "fare": 740,
+          "checkedOn": "Estimate (Shatabdi CC fare; Jan Shatabdi is usually cheaper)",
+          "checkedAt": "2026-11-29T15:45:00+05:30",
+          "bookUrl": "https://www.ixigo.com/trains/12055",
+          "alternatives": []
+        },
+        {
+          "direction": "return",
+          "mode": "train",
+          "name": "12056 Dehradun–New Delhi Jan Shatabdi",
+          "from": "Dehradun (DDN)",
+          "to": "New Delhi (NDLS)",
+          "departAt": "2027-01-01T05:00",
+          "arriveAt": "2027-01-01T11:05",
+          "class": "CC",
+          "quota": "GN",
+          "availability": null,
+          "confirmChance": null,
+          "fare": 740,
+          "checkedOn": "Estimate",
+          "checkedAt": "2026-11-29T15:45:00+05:30",
+          "bookUrl": "https://www.ixigo.com/trains/12056",
+          "alternatives": [
+            {
+              "name": "12018 Dehradun Shatabdi 16:55 → NDLS 22:50 (then Rajdhani next day)",
+              "class": "CC",
+              "departAt": "16:55",
+              "availability": "",
+              "fare": 740
+            }
+          ]
+        },
+        {
+          "direction": "return",
+          "mode": "train",
+          "name": "12952 Mumbai Rajdhani (Tejas)",
+          "from": "New Delhi (NDLS)",
+          "to": "Mumbai Central (MMCT)",
+          "departAt": "2027-01-01T16:55",
+          "arriveAt": "2027-01-02T08:35",
+          "class": "3A",
+          "quota": "GN",
+          "availability": null,
+          "confirmChance": null,
+          "fare": 2345,
+          "checkedOn": "india.com published fare (not live; dynamic pricing)",
+          "checkedAt": "2026-11-29T15:45:00+05:30",
+          "bookUrl": "https://www.ixigo.com/trains/12951",
+          "alternatives": []
+        }
+      ],
+      "stay": {
+        "name": "Budget hostel or homestay near Dehradun station (not picked yet)",
+        "detail": "3 nights: 25 Dec in Rishikesh, 31 Dec in Dehradun, plus 1 spare",
+        "available": null,
+        "pricePerNight": 900,
+        "total": 2700,
+        "cancellation": null,
+        "checkedOn": "Estimate",
+        "checkedAt": "2026-11-29T15:45:00+05:30",
+        "bookUrl": null
+      },
+      "bookingSteps": [
+        "Book a Brahmatal batch starting 26 Dec from Rishikesh.",
+        "Book the same trains as the Kedarkantha plan, getting off the Jan Shatabdi at Haridwar (19:27) for Rishikesh."
+      ],
+      "why": "Big Trishul and Nanda Ghunti views and frozen lakes for the same low fee as Kedarkantha, but two 10-hour drive days and no buffer day.",
+      "itinerary": [
+        {
+          "day": 1,
+          "date": "2026-12-24",
+          "plan": "17:00 Rajdhani from Mumbai Central."
+        },
+        {
+          "day": 2,
+          "date": "2026-12-25",
+          "plan": "New Delhi 08:32, then the 15:20 Jan Shatabdi to Haridwar (19:27) and a cab to Rishikesh."
+        },
+        {
+          "day": 3,
+          "date": "2026-12-26",
+          "plan": "Early pickup and the long drive (about 10 h) to Lohajung.",
+          "altitudeFt": 7600
+        },
+        {
+          "day": 4,
+          "date": "2026-12-27",
+          "plan": "Lohajung to Bekaltal through oak forest (about 6 km).",
+          "km": 6,
+          "altitudeFt": 9950
+        },
+        {
+          "day": 5,
+          "date": "2026-12-28",
+          "plan": "On to the Brahmatal lake camp.",
+          "altitudeFt": 11150
+        },
+        {
+          "day": 6,
+          "date": "2026-12-29",
+          "plan": "Summit Brahmatal Top (12,250 ft) and return to camp."
+        },
+        {
+          "day": 7,
+          "date": "2026-12-30",
+          "plan": "Descend to Lohajung."
+        },
+        {
+          "day": 8,
+          "date": "2026-12-31",
+          "plan": "Drive back to Rishikesh (about 10 h), then 1 h on to Dehradun for the night."
+        },
+        {
+          "day": 9,
+          "date": "2027-01-01",
+          "plan": "05:00 Jan Shatabdi to Delhi, then the 16:55 Rajdhani home."
+        },
+        {
+          "day": 10,
+          "date": "2027-01-02",
+          "plan": "Arrive at Mumbai Central at 08:35."
+        }
+      ],
+      "tips": [
+        "Choose Brahmatal only if you don't mind two long road days."
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "destination": "Har Ki Dun",
+      "reason": "The forest department closes it around the end of December, so it's too risky for these dates."
+    },
+    {
+      "destination": "Flights both ways",
+      "reason": "BOM↔Dehradun runs about ₹8.3–11.3k each way vs about ₹3.1k each way by train, which would push the trip toward ₹37k."
+    }
+  ],
+  "cheaperDates": [
+    {
+      "destination": "Kedarkantha, Uttarakhand",
+      "depart": "2026-12-22",
+      "return": "2026-12-31",
+      "totalPerPerson": 20320,
+      "savesVsRequested": 500,
+      "availability": "Not checked",
+      "note": "Estimate, not priced. Leaving 2 days earlier (trek 24–28 Dec) avoids New Year's Eve hostel prices and the 1 Jan rush on dynamically priced Rajdhani seats, and gets you home for New Year."
+    },
+    {
+      "destination": "Dayara Bugyal, Uttarakhand",
+      "depart": "2026-12-22",
+      "return": "2026-12-31",
+      "totalPerPerson": 25995,
+      "savesVsRequested": 500,
+      "availability": "Not checked",
+      "note": "Estimate. Same reasoning as Kedarkantha. Snow cover is a bit less certain earlier in December."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Kedarkantha Trek 2026 – Himalayan Hikers",
+      "url": "https://himalayanhikers.in/kedarkantha-trek"
+    },
+    {
+      "title": "Kedarkantha trek guide (permits, cost) – Discover with Dheeraj",
+      "url": "https://discoverwithdheeraj.com/kedarkantha-trek-comprehensive-guide/"
+    },
+    {
+      "title": "Kedarkantha trek 4N/5D – Treks and Trails",
+      "url": "https://www.treksandtrails.org/tours/kedarkantha-trek-4n-5d"
+    },
+    {
+      "title": "Kedarkantha DIY guide – Himalayan High",
+      "url": "https://himalayanhigh.in/kedarkantha-trek-do-it-yourself"
+    },
+    {
+      "title": "Kedarkantha booking: when to book – Trekgo",
+      "url": "https://trekgo.in/blog/kedarkantha-trek-booking"
+    },
+    {
+      "title": "Indiahikes winter batches (Kedarkantha season, Har Ki Dun closure)",
+      "url": "https://indiahikes.com/blog/latest-updates-batches-opened-for-our-winter-treks"
+    },
+    {
+      "title": "My first trek to Kedarkantha from Mumbai – Tripoto",
+      "url": "https://www.tripoto.com/trip/my-first-trek-to-snow-capped-mountain-kedarkantha-5ea7ce530c778"
+    },
+    {
+      "title": "Dayara Bugyal Trek – Bikat Adventures",
+      "url": "https://www.bikatadventures.com/Home/Events/Dayara-Bugyal-Trek"
+    },
+    {
+      "title": "Dayara Bugyal Trek – Himalaya Shelter",
+      "url": "https://himalayashelter.com/trek/dayara-bugyal-trek/"
+    },
+    {
+      "title": "Brahmatal Trek 2026 – Himalayan Hikers",
+      "url": "https://himalayanhikers.in/brahmatal-trek"
+    },
+    {
+      "title": "Brahmatal trek 2026 guide – Discover with Dheeraj",
+      "url": "https://discoverwithdheeraj.com/brahmatal-trek-2026-complete-guide/"
+    },
+    {
+      "title": "Mumbai Rajdhani timings and fares – india.com",
+      "url": "https://www.india.com/news/india-fastest-rajdhani-express-top-speed-stoppages-fares-shatabdi-express-duronto-express-tejas-express-vande-bharat-express-gatimaan-express-humsafar-express-garib-rath-express-jan-shatabdi-e-7675056/"
+    },
+    {
+      "title": "12055 Jan Shatabdi schedule – Cleartrip",
+      "url": "https://www.cleartrip.com/trains/12055"
+    },
+    {
+      "title": "12056 Jan Shatabdi – ixigo",
+      "url": "https://www.ixigo.com/trains/12056"
+    },
+    {
+      "title": "12018 Shatabdi route and fare – Bajaj Finserv",
+      "url": "https://www.bajajfinserv.in/12018-train-route"
+    },
+    {
+      "title": "Mumbai to Dehradun flights – HappyFares",
+      "url": "https://www.happyfares.in/visa/mumbai-to-dehradun"
+    }
+  ]
+}

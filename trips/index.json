@@ -20,5 +20,14 @@
     "topPick": "Gokarna, Karnataka",
     "topTotal": 14080,
     "bookable": "ready"
+  },
+  {
+    "id": "261224-mumbai-k7tr",
+    "kind": "trek",
+    "createdAt": "2026-11-29T15:45:00+05:30",
+    "title": "Trek · Mumbai · 24 Dec–2 Jan · ~₹30k",
+    "topPick": "Kedarkantha",
+    "topTotal": 20820,
+    "bookable": "unverified"
   }
 ]

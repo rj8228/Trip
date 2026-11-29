@@ -38,7 +38,7 @@ const $ = (id) => document.getElementById(id);
   const savedIds = new Set(list.map((t) => t.id));
   $('saved').innerHTML = list.length ? list.map((t) => `
     <a class="item" href="./#${encodeURIComponent(t.id)}">
-      <span><b>${T.esc(t.title || t.id)}</b><br><small>${t.bookable === 'ready' ? '✅ Ready to book · ' : t.bookable === 'risky' ? '⚠️ Risky · ' : ''}${T.esc(t.topPick ? 'Top pick: ' + t.topPick : '')} · ${T.esc(T.ago(t.createdAt))}</small></span>
+      <span><b>${T.esc(t.title || t.id)}</b><br><small>${t.kind === 'trek' ? '🥾 Trek · ' : ''}${t.bookable === 'ready' ? '✅ Ready to book · ' : t.bookable === 'risky' ? '⚠️ Risky · ' : ''}${T.esc(t.topPick ? 'Top pick: ' + t.topPick : '')} · ${T.esc(T.ago(t.createdAt))}</small></span>
       <b>${T.num(t.topTotal) ? T.inr(t.topTotal) : ''}</b>
     </a>`).join('') : '<p class="empty">No saved trips yet.</p>';
 
